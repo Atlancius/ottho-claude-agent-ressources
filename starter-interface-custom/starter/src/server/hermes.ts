@@ -47,12 +47,12 @@ export class ClientHermes {
     return this.appel("/v1/capabilities", {}, 5_000);
   }
 
-  /** GET /v1/toolsets : les groupes d'outils de l'agent, en lecture seule (leçon 5.1). */
+  /** GET /v1/toolsets : les groupes d'outils de l'agent, en lecture seule (leçon « Santé, compétences et outils de l'agent »). */
   groupesOutils() {
     return this.appel("/v1/toolsets", {}, 8_000);
   }
 
-  /** POST /v1/chat/completions en streaming (leçon 3.2, la version la plus simple). */
+  /** POST /v1/chat/completions en streaming (leçon « Le serveur intermédiaire en Hono », la version la plus simple). */
   chatEnFlux(message: string, sessionId: string | undefined, signal: AbortSignal) {
     const entetes: Record<string, string> = {};
     if (sessionId) entetes["X-Hermes-Session-Id"] = sessionId;

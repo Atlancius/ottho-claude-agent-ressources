@@ -87,7 +87,7 @@ export function creerApp({ hermes, statique, journal = console.log, keepaliveMs 
     }
   });
 
-  /** Leçon 5.1 : les outils chargés par l'agent, en lecture seule (noms seulement). */
+  /** Leçon « Santé, compétences et outils de l'agent » : les outils chargés par l'agent, en lecture seule (noms seulement). */
   app.get("/api/outils", async (c) => {
     const rep = await hermes.groupesOutils().catch(() => null);
     if (!rep) return c.json({ erreur: "Hermes ne répond pas." }, 502);
@@ -97,7 +97,7 @@ export function creerApp({ hermes, statique, journal = console.log, keepaliveMs 
     return c.json(outils);
   });
 
-  /** Leçon 3.2 : le chat le plus simple, via /v1/chat/completions en streaming. */
+  /** Leçon « Le serveur intermédiaire en Hono » : le chat le plus simple, via /v1/chat/completions en streaming. */
   app.post("/api/chat", async (c) => {
     const debut = performance.now();
     const demande = await lireJson(c, demandeMessageSchema);
@@ -136,7 +136,7 @@ export function creerApp({ hermes, statique, journal = console.log, keepaliveMs 
     });
   });
 
-  /** Leçon 4 : démarre un run. Le navigateur s'abonne ensuite à ses événements. */
+  /** Leçon « Les runs et leur flux d'événements » : démarre un run. Le navigateur s'abonne ensuite à ses événements. */
   app.post("/api/runs", async (c) => {
     const demande = await lireJson(c, demandeMessageSchema);
     if (!demande.ok) return demande.reponse;

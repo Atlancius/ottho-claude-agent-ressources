@@ -24,7 +24,7 @@
       "name": "starter-interface-custom",
       "source": "./starter-interface-custom",
       "description": "Crée ton interface web pour piloter ton agent Hermes à partir du starter « Le comptoir » (Bun, Hono, React), testé contre Hermes v1.0.8.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "category": "formation"
     }
   ]

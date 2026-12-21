@@ -35,7 +35,7 @@ Routes de Hermes utilisées (doc officielle, `user-guide/features/api-server`, H
 | Route du serveur Hono | Route Hermes appelée |
 |---|---|
 | `GET /api/sante` | `GET /health` |
-| `POST /api/chat` | `POST /v1/chat/completions` en streaming (leçon 3.2) |
+| `POST /api/chat` | `POST /v1/chat/completions` en streaming (leçon « Le serveur intermédiaire en Hono ») |
 | `POST /api/runs` | `POST /v1/runs` |
 | `GET /api/runs/:id/evenements` | `GET /v1/runs/{id}/events` (SSE) |
 | `POST /api/runs/:id/stop` | `POST /v1/runs/{id}/stop` |

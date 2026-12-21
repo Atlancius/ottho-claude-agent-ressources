@@ -3,7 +3,7 @@ import { libelleOutil } from "./libelles";
 
 /**
  * La « présence » de l'agent : ce que montre la braise, et la phrase écrite à côté.
- * Fonction pure : on la teste sans navigateur (exercice de la leçon 7.2).
+ * Fonction pure : on la teste sans navigateur (exercice de la leçon « Niveau 2 : une vraie voix, et le réacteur »).
  */
 export type Presence =
   | "eveil"
