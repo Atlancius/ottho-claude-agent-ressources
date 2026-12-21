@@ -5,7 +5,7 @@ description: Crée le projet d'interface web de l'élève à partir du starter �
 
 # Créer son interface à partir du starter
 
-Le starter est dans le dossier `starter/` à côté de ce fichier (le dossier de base de ce skill). Son `README.md` et son `CLAUDE.md` sont la référence : lis-les avant de toucher au code.
+Le starter est dans le dossier `starter/` à la racine du plugin, c'est-à-dire `../../starter/` à partir du dossier de base de ce skill. Son `README.md` et son `CLAUDE.md` sont la référence : lis-les avant de toucher au code.
 
 ## 1. Créer le projet
 

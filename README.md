@@ -44,10 +44,10 @@ Puis lance `codex` dans ton dossier de travail et dis la phrase du tableau. Pour
 
 | Dossier | Rôle |
 |---|---|
-| `plugins/kits-claude-agent/skills/installer-kit/kits/` | les six kits, rangés par module (`03-installation/kit-vault`, `04-vps-docker-hermes/kit`, `05-hermes-en-service/kit`, `06-securite/kit`, `07-cas-usage/kit`, `08-orchestration/kit`) |
-| `plugins/kit-nod/skills/installer-kit-nod/kit-nod/` | le kit Nod et son `README.md` (où va chaque fichier) |
-| `plugins/starter-interface-custom/skills/creer-interface/starter/` | le starter complet, avec son `README.md`, son `CLAUDE.md` et ses tests |
-| `.claude-plugin/`, `.agents/plugins/`, `plugins/*/.claude-plugin/`, `plugins/*/.codex-plugin/` | manifestes pour Claude Code et Codex |
+| `kits-claude-agent/kits/` | les six kits, rangés par module (`j3/kit-vault`, `j4/kit`, `j5/kit`, `j6/kit`, `cas-usage/kit`, `orchestration/kit`) ; le skill est dans `kits-claude-agent/skills/installer-kit/` |
+| `kit-nod/kit/` | le kit Nod et son `README.md` (où va chaque fichier) ; le skill est dans `kit-nod/skills/installer-kit-nod/` |
+| `starter-interface-custom/starter/` | le starter complet, avec son `README.md`, son `CLAUDE.md` et ses tests ; le skill est dans `starter-interface-custom/skills/creer-interface/` |
+| `.claude-plugin/`, `.agents/plugins/`, `*/.claude-plugin/`, `*/.codex-plugin/` | manifestes pour Claude Code et Codex |
 
 ## État de vérification (21/12/2026)
 

@@ -5,12 +5,12 @@ description: Installe le kit du module Nod de la formation Claude Agent d'Ottho 
 
 # Installer le kit Nod
 
-Le kit est dans le dossier `kit-nod/` à côté de ce fichier (le dossier de base de ce skill). Lis d'abord son `README.md` : il dit où va chaque fichier.
+Le kit est dans le dossier `kit/` à la racine du plugin, c'est-à-dire `../../kit/` à partir du dossier de base de ce skill. Lis d'abord son `README.md` : il dit où va chaque fichier.
 
 ## 1. Copier le kit sur l'ordinateur
 
 1. Le dossier de travail est le dossier où tu as été lancé. Si c'est le dossier personnel ou la racine d'un disque, propose un dossier dédié et attends la réponse.
-2. Copie `kit-nod/` dans le dossier de travail, sans écraser un fichier existant : un fichier du même nom et différent reste en place, et tu le signales.
+2. Copie le contenu de ce dossier `kit/` dans `kit-nod/` du dossier de travail, sans écraser un fichier existant : un fichier du même nom et différent reste en place, et tu le signales.
 3. Liste les fichiers installés et résume le tableau du `README.md` du kit.
 
 ## 2. Les fichiers du VPS (seulement si l'élève le demande)

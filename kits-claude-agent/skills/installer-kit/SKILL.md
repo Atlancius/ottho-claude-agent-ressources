@@ -5,18 +5,18 @@ description: Installe dans le dossier de travail le kit d'une leçon de la forma
 
 # Installer un kit de la formation Claude Agent
 
-Les kits sont dans le dossier `kits/` à côté de ce fichier (le dossier de base de ce skill). Tu copies le kit demandé dans le dossier de travail de l'élève. Tu ne modifies aucun fichier du kit et tu n'écrases jamais un fichier existant.
+Les kits sont dans le dossier `kits/` à la racine du plugin, c'est-à-dire `../../kits/` à partir du dossier de base de ce skill. Tu copies le kit demandé dans le dossier de travail de l'élève. Tu ne modifies aucun fichier du kit et tu n'écrases jamais un fichier existant.
 
 ## 1. Trouver le kit
 
-| L'élève parle de | Dossier source (dans ce skill) | Destination (dossier de travail) | Contenu |
+| L'élève parle de | Dossier source (`kits/`) | Destination (dossier de travail) | Contenu |
 |---|---|---|---|
-| jour 3, coffre Obsidian, `kit-vault` | `kits/03-installation/kit-vault/` | `kit-vault/` | accueil, conventions, première note, 4 modèles de notes |
-| jour 4, VPS, administration accompagnée | `kits/04-vps-docker-hermes/kit/` | `kit/` | `README.md`, `CLAUDE.md`, `AGENTS.md`, `prompts-administration.md` |
-| jour 5, Hermes en service, gabarits, fiche agent | `kits/05-hermes-en-service/kit/` | `kit/` | fiche agent personnelle, gabarits de note et de skills, mode d'emploi |
-| jour 6, sécurité, posture, incident, restauration | `kits/06-securite/kit/` | `kit/` | `fiche-posture.md`, `fiche-incident.md`, `plan-restauration.md` |
-| cas d'usage Hermes, mandat, journal, cas fictifs | `kits/07-cas-usage/kit/` | `kit/` | `mandat.md`, `journal.csv`, `cas-fictifs.csv`, `README.md` |
-| orchestration, délégation, charte, grille de décision | `kits/08-orchestration/kit/` | `kit/` | brief de délégation, charte d'organisation, grille de décision, journal |
+| jour 3, coffre Obsidian, `kit-vault` | `kits/j3/kit-vault/` | `kit-vault/` | accueil, conventions, première note, 4 modèles de notes |
+| jour 4, VPS, administration accompagnée | `kits/j4/kit/` | `kit/` | `README.md`, `CLAUDE.md`, `AGENTS.md`, `prompts-administration.md` |
+| jour 5, Hermes en service, gabarits, fiche agent | `kits/j5/kit/` | `kit/` | fiche agent personnelle, gabarits de note et de skills, mode d'emploi |
+| jour 6, sécurité, posture, incident, restauration | `kits/j6/kit/` | `kit/` | `fiche-posture.md`, `fiche-incident.md`, `plan-restauration.md` |
+| cas d'usage Hermes, mandat, journal, cas fictifs | `kits/cas-usage/kit/` | `kit/` | `mandat.md`, `journal.csv`, `cas-fictifs.csv`, `README.md` |
+| orchestration, délégation, charte, grille de décision | `kits/orchestration/kit/` | `kit/` | brief de délégation, charte d'organisation, grille de décision, journal |
 
 Si l'élève cite un fichier (par exemple `kit/fiche-posture.md`), cherche-le dans `kits/` et prends le kit qui le contient. Si la demande est ambiguë, affiche ce tableau et demande quel kit installer.
 
@@ -27,7 +27,7 @@ Le dossier de travail est le dossier où tu as été lancé. Si c'est le dossier
 ## 3. Copier sans écraser
 
 1. Liste les fichiers du kit, puis ceux qui existent déjà à destination.
-2. Fichier absent : copie-le. Fichier identique : passe. Fichier du même nom mais différent (par exemple le `README.md` du jour 4 et celui du cas d'usage, tous deux dans `kit/`) : n'écrase rien, installe ce kit en entier dans `kit-<dossier source>/` (par exemple `kit-07-cas-usage/`) et dis-le à l'élève.
+2. Fichier absent : copie-le. Fichier identique : passe. Fichier du même nom mais différent (par exemple le `README.md` du jour 4 et celui du cas d'usage, tous deux dans `kit/`) : n'écrase rien, installe ce kit en entier dans `kit-<dossier source>/` (par exemple `kit-cas-usage/`) et dis-le à l'élève.
 3. Copie avec tes outils de fichiers, ou en ligne de commande (`cp -R` sous macOS et Linux, `Copy-Item -Recurse` sous Windows PowerShell), en gardant les noms et l'arborescence.
 
 ## 4. Rendre compte

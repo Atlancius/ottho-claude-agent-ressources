@@ -8,7 +8,7 @@
       "name": "kits-claude-agent",
       "source": {
         "source": "local",
-        "path": "./plugins/kits-claude-agent"
+        "path": "./kits-claude-agent"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -20,7 +20,7 @@
       "name": "kit-nod",
       "source": {
         "source": "local",
-        "path": "./plugins/kit-nod"
+        "path": "./kit-nod"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -32,7 +32,7 @@
       "name": "starter-interface-custom",
       "source": {
         "source": "local",
-        "path": "./plugins/starter-interface-custom"
+        "path": "./starter-interface-custom"
       },
       "policy": {
         "installation": "AVAILABLE",
