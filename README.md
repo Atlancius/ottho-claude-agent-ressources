@@ -1,0 +1,62 @@
+# Ressources de la formation Claude Agent (Ottho Academy)
+
+Trois plugins pour **Claude Code** et **Codex** qui livrent les ressources de la formation Claude Agent d'Ottho Academy directement dans ton dossier de travail. Tu installes le plugin une fois, puis tu demandes à ton agent la ressource de la leçon : il la copie sans rien écraser et te dit quoi en faire.
+
+| Plugin | Ce qu'il installe | Phrase à dire à ton agent |
+|---|---|---|
+| `kits-claude-agent` | les kits des leçons : coffre Obsidian `kit-vault` (jour 3), administration accompagnée du VPS (jour 4), gabarits de connaissances et de skills (jour 5), posture, incident et restauration (jour 6), cas d'usage Hermes, orchestration | « Installe le kit du jour 5 » |
+| `kit-nod` | le kit du module Nod : Nod v0.11.1 derrière le Traefik de ton VPS, vérification, sauvegarde datée, premiers réglages, livrable, voie bureau | « Installe le kit Nod » |
+| `starter-interface-custom` | le starter « Le comptoir » du module « Créer son interface custom » : un cockpit web pour piloter ton agent Hermes (Bun, Hono, React) | « Crée mon interface à partir du starter » |
+
+## Installation
+
+Dans ton terminal, sur ton ordinateur (ou sur ton VPS si tu y travailles). Installe seulement le plugin dont ta leçon a besoin : la première commande ajoute la marketplace, la seconde le plugin.
+
+**Claude Code**
+
+```bash
+claude plugin marketplace add https://github.com/Atlancius/ottho-claude-agent-ressources.git && claude plugin install kits-claude-agent@ottho-claude-agent
+claude plugin install kit-nod@ottho-claude-agent
+claude plugin install starter-interface-custom@ottho-claude-agent
+```
+
+Puis lance `claude` dans ton dossier de travail et dis la phrase du tableau, ou tape le skill : `/kits-claude-agent:installer-kit`, `/kit-nod:installer-kit-nod`, `/starter-interface-custom:creer-interface`.
+
+**Codex**
+
+```bash
+codex plugin marketplace add https://github.com/Atlancius/ottho-claude-agent-ressources.git && codex plugin add kits-claude-agent@ottho-claude-agent
+codex plugin add kit-nod@ottho-claude-agent
+codex plugin add starter-interface-custom@ottho-claude-agent
+```
+
+Puis lance `codex` dans ton dossier de travail et dis la phrase du tableau. Pour le starter, `bun install` a besoin du réseau : si Codex le bloque, accepte quand il te le demande ou lance la commande toi-même.
+
+**Mettre à jour** : `claude plugin marketplace update ottho-claude-agent` (Claude Code) ou `codex plugin marketplace upgrade ottho-claude-agent` (Codex).
+
+## Ce que font les plugins, et ce qu'ils ne font jamais
+
+- Ils copient des fichiers dans ton dossier de travail, sans écraser un fichier existant : en cas de conflit de nom, le kit va dans un dossier à part et ton agent te le dit.
+- Ils n'envoient rien sur ton VPS sans que tu le demandes, et chaque commande sur le serveur est annoncée avant d'être lancée.
+- Aucun secret dans la conversation : clés, jetons et mots de passe se tapent par toi, dans ton terminal ou dans ton `.env`. Le dépôt ne contient aucun secret.
+
+## Contenu du dépôt
+
+| Dossier | Rôle |
+|---|---|
+| `plugins/kits-claude-agent/skills/installer-kit/kits/` | les six kits, rangés par module (`03-installation/kit-vault`, `04-vps-docker-hermes/kit`, `05-hermes-en-service/kit`, `06-securite/kit`, `07-cas-usage/kit`, `08-orchestration/kit`) |
+| `plugins/kit-nod/skills/installer-kit-nod/kit-nod/` | le kit Nod et son `README.md` (où va chaque fichier) |
+| `plugins/starter-interface-custom/skills/creer-interface/starter/` | le starter complet, avec son `README.md`, son `CLAUDE.md` et ses tests |
+| `.claude-plugin/`, `.agents/plugins/`, `plugins/*/.claude-plugin/`, `plugins/*/.codex-plugin/` | manifestes pour Claude Code et Codex |
+
+## État de vérification (21/12/2026)
+
+- **Kits** : relus et corrigés pour Hermes v1.0.8 (20/12/2026) et Paperclip v2026.1214.0 ; les clés de configuration citées (`delegation.max_iterations`, `approvals.mode`, `approvals.unattended_mode`, `hermes -z`) contrôlées sur une instance Hermes v1.0.8 réelle. Chaque fichier porte la ligne « Kit vérifié le 21/12/2026 ».
+- **Kit Nod** : scripts lancés contre un vrai Nod v0.11.1 derrière Traefik sur un VPS de test ; `compose.override.yaml` validé par `docker compose config`.
+- **Starter** : 103 tests verts sous Windows et Linux ; déployé derrière Traefik contre Hermes v1.0.8, contrôle du livrable en 8 critères validé.
+
+Versions des outils : Claude Code et Codex à jour au 21/12/2026, Bun 1.4.5 pour le starter.
+
+## Licence
+
+L'usage de ces ressources est régi par le fichier `LICENSE` de ce dépôt. Les logiciels tiers cités (Hermes Agent, Nod, Docker, Traefik, Bun, Obsidian, Paperclip) restent soumis à leur propre licence.

@@ -1,0 +1,83 @@
+Kit vérifié le 21/12/2026 pour Hermes v1.0.8.
+
+# Ma posture de sécurité : VPS et agents
+
+À compléter avec tes ressources réelles. Aucune valeur de clé, mot de passe, cookie, jeton de session ou code de récupération dans ce document.
+
+Date : … · Responsable : … · Prochaine revue : …
+
+## 1. Environnement
+
+VPS / projet : … · Système : … · Image et version constatées : …
+Hermes Desktop (machine enregistrée dans Settings → Machines) : … · Backend distant (gateway Hermes, écoute Webapp) : … · Agent (profil) : …
+Services supplémentaires et propriétaire : …
+
+## 2. Identités et récupération
+
+| Accès | Compte/rôle | Protection | Preuve d’accès neuf | Secours et emplacement |
+|---|---|---|---|---|
+| hPanel | … | … | … | … |
+| SSH humain | … | … | … | … |
+| Assistant hôte | … | … | … | … |
+| Hermes / Desktop | … | … | … | … |
+
+Personnes admises sur la Webapp et Desktop : … (Hermes 1.0 n’a qu’un propriétaire : toute personne admise agit en ton nom, avec les mêmes conversations, la même mémoire, les mêmes outils et le même terminal.)
+
+## 3. Chemins réseau
+
+| Fonction | Source autorisée | Port/route observée | Public ou privé | Preuve positive | Refus contrôlé |
+|---|---|---|---|---|---|
+| … | … | … | … | … | … |
+
+Portes à inventorier selon ton installation : SSH, hPanel, Webapp de la gateway, API server Hermes (port 8642, si activé), webhooks, dashboard/API Traefik, autres services.
+DNS A/AAAA : … · Traefik existant : … · Réseau : … · Router/service/middlewares : …
+Port interne de la Webapp (`webapp.port`, 9120 dans le parcours du cours) et adresse d’écoute (`webapp.host`) : …
+TLS : … · Politique d’identités autorisées : … · WebSocket : …
+URL publique (`webapp.public_url`) et proxys de confiance (`dashboard.trusted_proxies`), si voie publique : …
+
+## 4. Matrice de pouvoir
+
+| Ressource | Identité | Lecture | Écriture | Limite système/fournisseur | Validation | Arrêt/révocation |
+|---|---|---|---|---|---|---|
+| … | … | … | … | … | … | … |
+
+Montages : … · Docker socket : … · Groupes/privilèges : … · Exceptions justifiées : …
+
+## 5. Données et extensions
+
+Sources sélectionnées : … · Mise à jour/synchronisation : …
+Skills/plugins : origine, version/ref, revue, droits et isolation des plugins (`plugins.isolation`) : …
+MCP : noms d’outils utiles, scopes fournisseur, trust/sampling observés (`trust: untrusted` soumet chaque appel à ton accord ; le défaut est `full`) : …
+Mémoire/skills : validation et dernière proposition relue : …
+Secrets : rôle, emplacement protégé, rotation, preuve de révocation (sans valeur), masquage (`security.redact_secrets`) : …
+
+## 6. Autonomie
+
+| Déclencheur/ID | Pouvoir et destination | Limites | État réel | Action active ? | Arrêt distinct |
+|---|---|---|---|---|---|
+| … | … | … | … | … | … |
+
+Déclencheurs à inventorier : crons, boucles `/loop` (ancien heartbeat), webhooks, messageries reliées par la gateway, appelants externes.
+Fournisseur principal et replis : … · Alerte ou limite bloquante activée : …
+Périmètre/période de la limite : … · Délai/limite résiduelle : …
+Tours (`agent.max_turns`, illimité par défaut)/itérations des enfants (`delegation.max_iterations`, sans borne par défaut depuis Hermes 1.0)/concurrence/enfants/profondeur : … · Moyen d’arrêt fournisseur : …
+
+## 7. Exploitation
+
+Maintenance et avis applicables : … · Journaux utiles et rétention : …
+Alerte indépendante et réception prouvée : …
+Sauvegardes : données, clés nécessaires protégées, copie externe, date et cohérence (une archive `hermes backup` contient aussi `.env`) : …
+Restauration : préparée / réalisée / vérifiée (choisir selon faits) : …
+Isolement avant démarrage, critères et dernier résultat : …
+
+## 8. Écarts et suivi
+
+| Point | État observé/préparé/appliqué/vérifié/à reprendre | Limite résiduelle | Décision | Responsable | Reprise |
+|---|---|---|---|---|---|
+| … | … | … | … | … | … |
+
+## Journal d’un changement
+
+Besoin : … · Cible : … · Version avant : … · Différence relue : …
+Retour préparé : … · Fenêtre : … · Résultat utile : …
+Refus contrôlé : … · Accès conservé : … · Décision finale : …

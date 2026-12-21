@@ -1,0 +1,10 @@
+# Dépendances et builds du starter (jamais versionnés)
+node_modules/
+dist/
+*.log
+# Secrets : jamais dans le dépôt
+.env
+.env.*
+!.env.example
+*.pem
+*.key

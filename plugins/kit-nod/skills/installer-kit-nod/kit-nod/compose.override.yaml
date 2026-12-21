@@ -1,0 +1,53 @@
+# Nod v0.11.1 derrière le Traefik déjà présent sur le VPS (module « Nod », formation Claude Agent).
+#
+# Ce fichier se pose À CÔTÉ du compose.yaml officiel, dans nod/deployment/self-host/.
+# Docker Compose le fusionne tout seul quand tu lances « docker compose up » sans --file.
+# Il ne remplace rien : il ajoute au service « server » un réseau et des labels pour Traefik.
+#
+# Ce qu'il ne fait pas :
+#   - il ne publie aucun port : le port 4310 reste sur 127.0.0.1 (compose officiel) ;
+#   - il n'expose ni PostgreSQL, ni le navigateur, ni l'espace de travail, ni la connexion Docker ;
+#   - il n'active pas le profil « https » (Caddy) : Traefik tient déjà les ports 80 et 443.
+#
+# Variables lues dans le .env du même dossier (voir le .env.example du kit) :
+#   NOD_DOMAIN, NOD_TRAEFIK_NETWORK, TRAEFIK_ENTRYPOINT, TRAEFIK_CERTRESOLVER, PORT.
+#
+# Testé sur VPS le 21/12/2026 : un override équivalent (réseau partagé, mêmes labels sur « server »,
+# Traefik du VPS en mode hôte) a obtenu son certificat Let's Encrypt, 401 sans jeton, {"ok":true} avec,
+# flux SSE sans tampon. Ce fichier exact a été validé par « docker compose config » (règle Host,
+# message clair si NOD_DOMAIN manque), sans être démarré tel quel.
+#
+# La recette a aussi montré que le compose officiel ne limite pas la mémoire de PostgreSQL :
+# ce fichier ajoute la limite qu'elle a utilisée (192 Mo ; base au repos : environ 70 Mo).
+
+services:
+  server:
+    networks:
+      - backend
+      - control
+      - outbound
+      - traefik
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: "${NOD_TRAEFIK_NETWORK:?remplis NOD_TRAEFIK_NETWORK dans .env}"
+      traefik.http.routers.nod-vps.rule: "Host(`${NOD_DOMAIN:?remplis NOD_DOMAIN dans .env}`)"
+      traefik.http.routers.nod-vps.entrypoints: "${TRAEFIK_ENTRYPOINT:-websecure}"
+      traefik.http.routers.nod-vps.tls: "true"
+      traefik.http.routers.nod-vps.tls.certresolver: "${TRAEFIK_CERTRESOLVER:-letsencrypt}"
+      traefik.http.routers.nod-vps.middlewares: "nod-vps-entetes"
+      traefik.http.middlewares.nod-vps-entetes.headers.stsSeconds: "31536000"
+      traefik.http.middlewares.nod-vps-entetes.headers.contentTypeNosniff: "true"
+      traefik.http.services.nod-vps.loadbalancer.server.port: "${PORT:-4310}"
+      # Traefik garde l'en-tête Host d'origine par défaut (passHostHeader), ce que Nod exige.
+      traefik.http.services.nod-vps.loadbalancer.passhostheader: "true"
+
+  postgres:
+    # Valeur de la recette du 21/12/2026. Augmente-la si la base grossit ou si
+    # « docker inspect -f '{{.State.OOMKilled}}' » répond true pour ce conteneur.
+    mem_limit: 192m
+
+networks:
+  # Réseau par lequel Traefik joint Nod. Il existe déjà (créé à la main ou par le projet Traefik).
+  traefik:
+    name: ${NOD_TRAEFIK_NETWORK}
+    external: true

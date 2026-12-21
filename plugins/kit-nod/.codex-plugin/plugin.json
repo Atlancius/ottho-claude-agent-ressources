@@ -1,0 +1,39 @@
+{
+  "name": "kit-nod",
+  "version": "1.0.0",
+  "description": "Kit du module Nod de la formation Claude Agent d'Ottho Academy : Nod v0.11.1 derrière le Traefik de ton VPS (compose.override.yaml), lignes à ajouter au .env, script de vérification, sauvegarde datée, premiers réglages, gabarit du livrable et voie bureau. Testé sur VPS le 21/12/2026.",
+  "author": {
+    "name": "Jeff Martini",
+    "url": "https://github.com/Atlancius/ottho-claude-agent-ressources"
+  },
+  "homepage": "https://github.com/Atlancius/ottho-claude-agent-ressources",
+  "keywords": [
+    "ottho",
+    "formation",
+    "claude-agent",
+    "nod",
+    "n8n",
+    "traefik",
+    "vps",
+    "docker"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Kit Nod",
+    "shortDescription": "Nod derrière Traefik sur ton VPS : fichiers, vérification et sauvegarde.",
+    "longDescription": "Les fichiers du module Nod : compose.override.yaml pour Traefik (aucun port publié), .env.example à lire après setup.sh, verifier-nod.sh (OK ou ÉCHEC par contrôle), sauvegarder-nod.sh (backup.sh officiel, sauvegarde datée), premiers réglages à coller dans Nod, gabarit du livrable et guide de l'application de bureau. Ton agent les copie dans kit-nod/ et t'indique où chacun va.",
+    "developerName": "Jeff Martini",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/Atlancius/ottho-claude-agent-ressources",
+    "defaultPrompt": [
+      "Installe le kit Nod.",
+      "Vérifie mon Nod avec le kit.",
+      "Où va chaque fichier du kit Nod ?"
+    ],
+    "brandColor": "#8B7CF6"
+  }
+}

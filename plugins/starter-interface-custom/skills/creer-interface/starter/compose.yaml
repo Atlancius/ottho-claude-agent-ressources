@@ -1,0 +1,44 @@
+# Interface de ton agent, derrière Traefik, sur le même réseau interne que Hermes.
+# Aucune ligne « ports: » : seul Traefik reçoit le trafic d'Internet.
+# Chaque variable marquée « :? » est obligatoire : sans elle, Compose refuse de démarrer.
+# NOM_PILE préfixe les noms Traefik : deux interfaces sur le même Traefik ne se marchent pas dessus.
+services:
+  interface:
+    build: .
+    image: interface-agent:1.0.0
+    restart: unless-stopped
+    # Seules les variables dont le serveur a besoin entrent dans le conteneur
+    # (pas les noms Traefik ni la ligne d'authentification).
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      HERMES_URL: ${HERMES_URL:?Définis HERMES_URL dans .env}
+      HERMES_API_KEY: ${HERMES_API_KEY:?Définis HERMES_API_KEY dans .env}
+    networks:
+      - hermes
+      - proxy
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=${RESEAU_TRAEFIK:?Définis RESEAU_TRAEFIK dans .env}
+      - traefik.http.routers.${NOM_PILE:-interface-agent}.rule=Host(`${DOMAINE_UI:?Définis DOMAINE_UI dans .env}`)
+      - traefik.http.routers.${NOM_PILE:-interface-agent}.entrypoints=${TRAEFIK_ENTRYPOINT:?Définis TRAEFIK_ENTRYPOINT dans .env}
+      - traefik.http.routers.${NOM_PILE:-interface-agent}.tls=true
+      - traefik.http.routers.${NOM_PILE:-interface-agent}.tls.certresolver=${TRAEFIK_CERTRESOLVER:?Définis TRAEFIK_CERTRESOLVER dans .env}
+      - traefik.http.routers.${NOM_PILE:-interface-agent}.middlewares=${NOM_PILE:-interface-agent}-auth,${NOM_PILE:-interface-agent}-debit
+      - traefik.http.middlewares.${NOM_PILE:-interface-agent}-auth.basicauth.users=${TRAEFIK_BASIC_AUTH:?Définis TRAEFIK_BASIC_AUTH dans .env}
+      - traefik.http.middlewares.${NOM_PILE:-interface-agent}-debit.ratelimit.average=20
+      - traefik.http.middlewares.${NOM_PILE:-interface-agent}-debit.ratelimit.period=1s
+      - traefik.http.middlewares.${NOM_PILE:-interface-agent}-debit.ratelimit.burst=40
+      - traefik.http.services.${NOM_PILE:-interface-agent}.loadbalancer.server.port=3000
+
+networks:
+  hermes:
+    external: true
+    name: ${RESEAU_HERMES:?Définis RESEAU_HERMES dans .env}
+  proxy:
+    external: true
+    name: ${RESEAU_TRAEFIK:?Définis RESEAU_TRAEFIK dans .env}

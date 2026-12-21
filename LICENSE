@@ -1,0 +1,69 @@
+Licence Ottho Claude Agent Ressources, version 1.0 (21 décembre 2026)
+
+Copyright (c) 2026 Jeff Martini. Tous droits réservés.
+
+Ottho Claude Agent Ressources (les « Ressources ») désigne l'ensemble des
+fichiers de ce dépôt : plugins, skills, kits, kit Nod, starter de l'interface
+custom, scripts, documentation et visuels.
+
+1. Propriété
+
+   Les Ressources sont la propriété exclusive de Jeff Martini (l'« Auteur »).
+   Aucun droit n'est cédé. Seuls les droits d'usage décrits ci-dessous sont
+   concédés.
+
+2. Usage permis
+
+   Toute personne qui reçoit les Ressources de l'Auteur ou d'un Distributeur
+   autorisé (article 3) peut, gratuitement et sans limite de durée :
+
+   a. les installer et les utiliser sur ses propres machines et serveurs ;
+   b. s'en servir pour ses propres projets et pour ceux de ses clients, y
+      compris dans le cadre d'une activité commerciale ;
+   c. les modifier pour son propre usage, et notamment bâtir sa propre
+      interface à partir du starter.
+
+3. Distributeurs autorisés
+
+   Seuls l'Auteur et les personnes ou organismes que l'Auteur autorise par
+   écrit (les « Distributeurs autorisés ») peuvent remettre les Ressources à
+   des tiers. Un Distributeur autorisé les remet gratuitement, sans les
+   modifier, avec ce fichier de licence, et dans le seul périmètre de son
+   autorisation (par exemple, à ses apprenants).
+
+4. Interdits
+
+   Sauf accord écrit de l'Auteur, il est interdit :
+
+   a. de vendre, louer ou sous-licencier les Ressources, en tout ou partie ;
+   b. de les publier ou de les redistribuer, en tout ou partie, y compris
+      modifiées, en dehors de l'article 3 ;
+   c. d'en retirer ou d'en modifier les mentions de propriété et ce fichier ;
+   d. de s'en servir pour constituer un produit ou une formation concurrente.
+
+5. Ce que vous produisez avec les Ressources
+
+   Les notes, configurations, agents, interfaces et contenus que vous créez
+   avec les Ressources vous appartiennent, ou appartiennent à votre client.
+   Les logiciels tiers utilisés (par exemple Hermes Agent, Nod, Docker,
+   Traefik, Bun, Hono, React, Obsidian, Paperclip) restent soumis à leur
+   propre licence.
+
+6. Absence de garantie
+
+   Les Ressources sont fournies « en l'état », sans garantie d'aucune sorte.
+   Certaines modifient la configuration de serveurs (conteneurs, routage,
+   sauvegardes). Vous restez responsable de vos sauvegardes, de vos accès, de
+   vos secrets et de vos validations. Dans les limites permises par la loi,
+   l'Auteur n'est responsable d'aucun dommage résultant de leur utilisation.
+
+7. Fin de la licence
+
+   Tout manquement à cette licence met fin automatiquement aux droits
+   concédés. Ce qui a déjà été produit reste soumis à l'article 5.
+
+8. Droit applicable
+
+   Cette licence est régie par le droit français.
+
+Contact : via le dépôt GitHub des Ressources.

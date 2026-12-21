@@ -1,0 +1,40 @@
+{
+  "name": "starter-interface-custom",
+  "version": "1.0.0",
+  "description": "Starter du module « Créer son interface custom » de la formation Claude Agent d'Ottho Academy : « Le comptoir », un cockpit web en plein écran pour piloter ton agent Hermes (chat en direct, outils visibles, STOP, validations), Bun, Hono et React, testé contre Hermes v1.0.8 le 21/12/2026 (103 tests). Ton agent le copie dans un nouveau dossier, l'installe et le vérifie.",
+  "author": {
+    "name": "Jeff Martini",
+    "url": "https://github.com/Atlancius/ottho-claude-agent-ressources"
+  },
+  "homepage": "https://github.com/Atlancius/ottho-claude-agent-ressources",
+  "keywords": [
+    "ottho",
+    "formation",
+    "claude-agent",
+    "hermes-agent",
+    "interface",
+    "bun",
+    "hono",
+    "react",
+    "traefik"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Starter interface custom",
+    "shortDescription": "Ton cockpit web pour piloter Hermes, prêt à adapter.",
+    "longDescription": "Le starter « Le comptoir » : serveur Hono qui garde la clé de Hermes et n'appelle qu'une liste blanche de routes, interface React en plein écran (chronographe du run, outils en direct, STOP, cartes de validation, reprise après rechargement), faux Hermes pour travailler sans serveur, compose.yaml pour Traefik et script de contrôle du livrable. Ton agent le copie dans un nouveau dossier, lance bun install et bun run verifie.",
+    "developerName": "Jeff Martini",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/Atlancius/ottho-claude-agent-ressources",
+    "defaultPrompt": [
+      "Crée mon interface à partir du starter.",
+      "Lance le starter avec le faux Hermes.",
+      "Prépare le déploiement du starter sur mon VPS."
+    ],
+    "brandColor": "#8B7CF6"
+  }
+}

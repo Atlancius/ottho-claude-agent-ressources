@@ -1,0 +1,39 @@
+{
+  "name": "kits-claude-agent",
+  "version": "1.0.0",
+  "description": "Kits de la formation Claude Agent d'Ottho Academy, vérifiés le 21/12/2026 pour Hermes v1.0.8 : coffre Obsidian du jour 3, administration du VPS (jour 4), gabarits de connaissances et de skills (jour 5), posture, incident et restauration (jour 6), cas d'usage Hermes, orchestration. Ton agent installe le kit du jour demandé dans ton dossier de travail, sans rien écraser.",
+  "author": {
+    "name": "Jeff Martini",
+    "url": "https://github.com/Atlancius/ottho-claude-agent-ressources"
+  },
+  "homepage": "https://github.com/Atlancius/ottho-claude-agent-ressources",
+  "keywords": [
+    "ottho",
+    "formation",
+    "claude-agent",
+    "hermes-agent",
+    "kit",
+    "obsidian",
+    "securite",
+    "orchestration"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Kits Claude Agent",
+    "shortDescription": "Le kit de chaque leçon, installé dans ton dossier de travail.",
+    "longDescription": "Six kits de la formation Claude Agent : coffre Obsidian (jour 3), administration accompagnée du VPS (jour 4), gabarits de connaissances et de skills Hermes (jour 5), fiche de posture, fiche d'incident et plan de restauration (jour 6), cas d'usage Hermes, orchestration multi-agents. Demande le kit du jour : ton agent le copie dans kit/ (kit-vault/ pour le jour 3) et te dit quoi en faire.",
+    "developerName": "Jeff Martini",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/Atlancius/ottho-claude-agent-ressources",
+    "defaultPrompt": [
+      "Installe le kit du jour 5.",
+      "Installe le kit de sécurité du jour 6.",
+      "Quels kits de la formation sont disponibles ?"
+    ],
+    "brandColor": "#8B7CF6"
+  }
+}

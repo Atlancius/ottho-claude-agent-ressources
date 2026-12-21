@@ -1,0 +1,1271 @@
+/*
+ * Le comptoir en HUD : un fournil de nuit. Plein écran, sombre.
+ * Une couleur = une information : acier pour le modèle, braise pour les outils (une teinte par outil),
+ * or pour ton accord, rouge pour STOP et les erreurs. Panneaux en verre autour de la présence de l'agent.
+ */
+.hud {
+  --nuit-four: #050608;
+  --verre: rgb(14 18 23 / 0.62);
+  --verre-trait: rgb(255 255 255 / 0.075);
+  --farine: #f1ede6;
+  --cendre: #98a1ab;
+  --braise: #ff6a2b;
+  --or: #ffc56e;
+  --acier: #7cc4ff;
+  --acier-clair: #cfe8ff;
+  --rouge: #ff5a4f;
+  --encre: var(--farine);
+  --encre-2: #c9cdd2;
+  --encre-3: var(--cendre);
+  --coeur: min(52vh, 40vw);
+
+  position: fixed;
+  inset: 0;
+  display: grid;
+  gap: 14px;
+  padding: 14px;
+  overflow: hidden;
+  background: var(--nuit-four);
+  color: var(--farine);
+  isolation: isolate;
+}
+body:has(.hud) {
+  background: #050608;
+}
+
+/* Fond : une lueur de four derrière la présence, une trame de points, un vignettage. */
+.hud-fond {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 46% 40% at var(--fx, 50%) var(--fy, 36%), rgb(255 106 43 / 0.13), transparent 70%),
+    radial-gradient(ellipse 80% 70% at 50% 40%, rgb(124 196 255 / 0.05), transparent 72%),
+    radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.05) 1px, transparent 1.6px) 0 0 / 26px 26px,
+    radial-gradient(ellipse 120% 100% at 50% 50%, transparent 55%, rgb(0 0 0 / 0.7));
+  transition: background 600ms var(--ease);
+}
+.hud.etat-reflechit .hud-fond,
+.hud.etat-ecrit .hud-fond {
+  background:
+    radial-gradient(ellipse 46% 40% at var(--fx, 50%) var(--fy, 36%), rgb(124 196 255 / 0.12), transparent 70%),
+    radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.05) 1px, transparent 1.6px) 0 0 / 26px 26px,
+    radial-gradient(ellipse 120% 100% at 50% 50%, transparent 55%, rgb(0 0 0 / 0.7));
+}
+.hud.etat-attend .hud-fond {
+  background:
+    radial-gradient(ellipse 46% 40% at var(--fx, 50%) var(--fy, 36%), rgb(255 197 110 / 0.16), transparent 70%),
+    radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.05) 1px, transparent 1.6px) 0 0 / 26px 26px,
+    radial-gradient(ellipse 120% 100% at 50% 50%, transparent 55%, rgb(0 0 0 / 0.7));
+}
+
+/* ---------- Barre du haut ---------- */
+.hud-barre {
+  grid-area: barre;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 40px;
+}
+.hud .marque-nom {
+  color: var(--farine);
+  font-size: var(--t-4);
+  letter-spacing: 0.01em;
+}
+.hud .marque-sous {
+  color: var(--cendre);
+}
+.barre-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.bouton-hud,
+.hud .bouton-outil,
+.hud .bouton-aide {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.06);
+  box-shadow: inset 0 0 0 1px var(--verre-trait);
+  color: var(--farine);
+  font: inherit;
+  font-size: var(--t-2);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 160ms var(--ease), box-shadow 160ms var(--ease);
+}
+.bouton-hud:hover,
+.hud .bouton-outil:hover:not(:disabled) {
+  background: rgb(255 255 255 / 0.11);
+}
+.bouton-hud[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px rgb(255 197 110 / 0.55);
+  color: var(--or);
+}
+.bouton-hud:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.bouton-hud .compte {
+  margin-left: 6px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.1);
+  font-variant-numeric: tabular-nums;
+}
+.hud :focus-visible {
+  outline: 2px solid var(--or);
+  outline-offset: 3px;
+}
+
+/* ---------- Panneaux en verre ---------- */
+.hud-panneau {
+  position: relative;
+  min-height: 0;
+  overflow: auto;
+  padding: 16px 16px 18px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.05), rgb(255 255 255 / 0.012) 40%), var(--verre);
+  backdrop-filter: blur(16px) saturate(1.25);
+  box-shadow:
+    inset 0 0 0 1px var(--verre-trait),
+    inset 0 1px 0 rgb(255 255 255 / 0.08);
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.15) transparent;
+}
+/* Équerres de visée aux angles : la signature HUD des panneaux. */
+.hud-panneau::before,
+.hud-panneau::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  border-color: rgb(255 106 43 / 0.7);
+  border-style: solid;
+  border-width: 0;
+}
+.hud-panneau::before {
+  top: 8px;
+  left: 8px;
+  border-top-width: 1.5px;
+  border-left-width: 1.5px;
+  border-top-left-radius: 4px;
+}
+.hud-panneau::after {
+  right: 8px;
+  bottom: 8px;
+  border-right-width: 1.5px;
+  border-bottom-width: 1.5px;
+  border-bottom-right-radius: 4px;
+}
+.hud h2,
+.panneau-titre {
+  margin: 0 0 12px;
+  font-size: var(--t-2);
+  font-weight: 650;
+  color: var(--encre-2);
+}
+
+/* ---------- Panneau de l'agent ---------- */
+.agent {
+  display: grid;
+  gap: 18px;
+}
+.agent-mesures {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+.mesure dt {
+  font-size: var(--t-1);
+  color: var(--cendre);
+}
+.mesure dd {
+  margin: 2px 0 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: var(--t-3);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.mesure-sous {
+  font-family: var(--mono);
+  font-size: var(--t-1);
+  font-weight: 500;
+  color: var(--cendre);
+}
+.voyant {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cendre);
+  align-self: center;
+}
+.sante-ok .voyant {
+  background: #3fbf74;
+  box-shadow: 0 0 6px rgb(63 191 116 / 0.6);
+}
+.sante-erreur .voyant,
+.sante-cle_refusee .voyant,
+.sante-injoignable .voyant {
+  background: var(--rouge);
+  box-shadow: 0 0 10px rgb(255 90 79 / 0.8);
+}
+.agent-outils h2 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.agent-total {
+  font-family: var(--mono);
+  font-size: var(--t-5);
+  font-weight: 300;
+  color: var(--farine);
+}
+.groupes {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.groupe {
+  display: grid;
+  gap: 5px;
+}
+.groupe-nom {
+  font-size: var(--t-1);
+  color: var(--cendre);
+  overflow-wrap: anywhere;
+}
+.groupe-outils {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.groupe-outils code {
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 0.05);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+  font-size: 12.5px;
+  color: var(--encre-2);
+  overflow-wrap: anywhere;
+  transition: background 200ms var(--ease), color 200ms var(--ease), box-shadow 200ms var(--ease);
+}
+.groupe-outils code.outil-allume {
+  background: rgb(255 106 43 / 0.2);
+  box-shadow: inset 0 0 0 1px rgb(255 106 43 / 0.7), 0 0 14px rgb(255 106 43 / 0.45);
+  color: #ffd9c2;
+}
+.agent-vide,
+.etapes-vide {
+  color: var(--cendre);
+  font-size: var(--t-2);
+}
+
+/* ---------- Étapes du run ---------- */
+/* Une couleur = une information : outils en nuances de braise, modèle en acier, accord en or. */
+.hud .c-0 {
+  --c: #ff6a2b;
+}
+.hud .c-1 {
+  --c: #ff8a3d;
+}
+.hud .c-2 {
+  --c: #e4521f;
+}
+.hud .c-3 {
+  --c: #ffa86b;
+}
+.hud .c-4 {
+  --c: #c8431a;
+}
+.modele {
+  --c: var(--acier);
+}
+.modele.ecrit {
+  --c: var(--acier-clair);
+}
+.accord {
+  --c: var(--or);
+}
+.etapes {
+  display: grid;
+  gap: 14px;
+}
+.frise {
+  position: relative;
+  height: 14px;
+  border-radius: 7px;
+  background: rgb(255 255 255 / 0.05);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.05);
+  overflow: hidden;
+}
+.frise-bloc {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  border-radius: 4px;
+  background: var(--c);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--c) 60%, transparent);
+}
+.frise-bloc.en-cours {
+  animation: vacille-hud 0.9s ease-in-out infinite;
+}
+.etapes-liste {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.etape {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 10px;
+}
+.etape-pastille {
+  width: 10px;
+  height: 10px;
+  margin-top: 5px;
+  border-radius: 3px;
+  background: var(--c);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--c) 70%, transparent);
+}
+.etape-nom {
+  display: grid;
+  gap: 1px;
+  font-size: var(--t-2);
+  font-weight: 600;
+  min-width: 0;
+}
+.etape-detail {
+  font-size: var(--t-1);
+  font-weight: 500;
+  color: var(--cendre);
+}
+.etape-detail code {
+  font-size: 12.5px;
+}
+.etape-apercu {
+  margin-top: 3px;
+  padding: 4px 7px;
+  border-radius: 6px;
+  background: rgb(0 0 0 / 0.35);
+  font-size: 12.5px;
+  color: #e7d7c7;
+  overflow-wrap: break-word;
+}
+.etape-duree {
+  font-family: var(--mono);
+  font-size: var(--t-2);
+  font-variant-numeric: tabular-nums;
+  color: var(--farine);
+}
+.etape.en-cours .etape-duree {
+  color: var(--c, var(--braise));
+}
+.etape.outil.en-cours .etape-pastille {
+  animation: vacille-hud 0.9s ease-in-out infinite;
+}
+.etapes-bilan {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px dashed rgb(255 255 255 / 0.12);
+}
+.etapes-bilan dt {
+  font-size: var(--t-1);
+  color: var(--cendre);
+}
+.etapes-bilan dd {
+  margin: 0;
+  display: grid;
+  font-family: var(--mono);
+  font-size: var(--t-3);
+  font-variant-numeric: tabular-nums;
+}
+.bilan-sous {
+  font-family: var(--police);
+  font-size: var(--t-1);
+  color: var(--cendre);
+}
+
+/* ---------- Jetons : trois jauges ---------- */
+.jetons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 16px;
+}
+.jauge {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  position: relative;
+}
+.jauge svg {
+  width: 100%;
+  max-width: 96px;
+  overflow: visible;
+}
+.jauge-fond {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.08);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+.jauge-valeur {
+  fill: none;
+  stroke: var(--jauge, var(--braise));
+  stroke-width: 7;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 4px var(--jauge, var(--braise)));
+}
+.jauge.entree {
+  --jauge: var(--acier);
+}
+.jauge.sortie {
+  --jauge: var(--braise);
+}
+.jauge.debit {
+  --jauge: var(--or);
+}
+.jauge-cadran {
+  position: relative;
+  width: 100%;
+  max-width: 96px;
+}
+.jauge-cadran svg {
+  display: block;
+}
+.jauge-chiffre {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: var(--t-1);
+  font-variant-numeric: tabular-nums;
+  color: var(--farine);
+}
+.jauge-libelle {
+  margin-top: 8px;
+  display: grid;
+  font-size: var(--t-1);
+  font-weight: 650;
+  color: var(--encre-2);
+}
+.jauge-sous {
+  font-weight: 500;
+  color: var(--cendre);
+}
+
+/* ---------- Scène : la présence de l'agent ---------- */
+.hud-scene {
+  grid-area: scene;
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  min-height: 0;
+}
+.scene-coeur {
+  position: relative;
+  width: var(--coeur);
+  aspect-ratio: 1;
+}
+.scene-coeur > svg {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.reacteur {
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  top: 50%;
+  width: 80%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+}
+.reacteur-toile {
+  width: 100%;
+  height: 100%;
+}
+.reacteur .presence {
+  width: 62%;
+}
+.reacteur .presence .presence-orbe {
+  width: 100%;
+  height: auto;
+}
+.scene-lecture {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+  text-align: center;
+}
+.lecture-etat {
+  font-size: var(--t-5);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--farine);
+  text-shadow: 0 0 24px rgb(255 106 43 / 0.35);
+}
+.etat-reflechit .lecture-etat,
+.etat-ecrit .lecture-etat {
+  text-shadow: 0 0 24px rgb(124 196 255 / 0.45);
+}
+.etat-attend .lecture-etat {
+  color: var(--or);
+}
+.lecture-chrono {
+  font-family: var(--mono);
+  font-size: var(--t-6);
+  font-weight: 250;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--encre-2);
+}
+.lecture-outil {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  max-width: min(34ch, 100%);
+  font-size: var(--t-2);
+  color: #ffd9c2;
+}
+.lecture-apercu {
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgb(0 0 0 / 0.4);
+  box-shadow: inset 0 0 0 1px rgb(255 106 43 / 0.35);
+  color: #ffe2cf;
+  overflow-wrap: break-word;
+}
+.lecture-bilan {
+  font-size: var(--t-1);
+  color: var(--cendre);
+}
+
+/* Anneaux gravés (Forge) */
+.anneaux .trait-fin,
+.cadran .trait-fin {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.12);
+  stroke-width: 1;
+}
+.anneaux .graduation,
+.cadran .graduation {
+  stroke: rgb(255 255 255 / 0.22);
+  stroke-width: 1;
+}
+.anneaux .graduation.majeure,
+.cadran .graduation.majeure {
+  stroke: rgb(255 197 110 / 0.75);
+  stroke-width: 1.6;
+}
+.anneau-lunette,
+.anneau-contre {
+  transform-box: view-box;
+  transform-origin: center;
+  animation: tourne-hud 140s linear infinite;
+}
+.anneau-contre {
+  animation-duration: 90s;
+  animation-direction: reverse;
+}
+.etat-reflechit .anneau-lunette,
+.etat-ecrit .anneau-lunette {
+  animation-duration: 40s;
+}
+.etat-outil .anneau-lunette {
+  animation-duration: 18s;
+}
+.etat-outil .anneau-contre {
+  animation-duration: 12s;
+}
+.etat-arret .anneau-lunette,
+.etat-arret .anneau-contre,
+.etat-hors_ligne .anneau-lunette,
+.etat-hors_ligne .anneau-contre {
+  animation-play-state: paused;
+}
+.trait-segment {
+  fill: none;
+  stroke: rgb(124 196 255 / 0.35);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.anneaux .piste,
+.cadran .piste {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.06);
+  stroke-width: 9;
+}
+.etat-attend .anneaux .piste {
+  stroke: rgb(255 197 110 / 0.3);
+  animation: appel-hud 1.1s ease-in-out infinite;
+}
+.etape-arc,
+.secteur {
+  fill: none;
+  stroke: var(--c, var(--braise));
+  stroke-width: 9;
+  stroke-linecap: butt;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--c, var(--braise)) 70%, transparent));
+  animation: trace-hud 520ms var(--ease) both;
+}
+.etape-arc.en-cours,
+.secteur.en-cours {
+  animation:
+    trace-hud 520ms var(--ease) both,
+    vacille-hud 0.9s ease-in-out 520ms infinite;
+}
+.anneaux .repere {
+  fill: none;
+  stroke: rgb(255 106 43 / 0.8);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.onde-outil {
+  fill: none;
+  stroke: var(--braise);
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: onde-hud 900ms var(--ease) both;
+}
+.verrou {
+  fill: none;
+  stroke: var(--or);
+  stroke-width: 3;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: verrou-hud 1100ms var(--ease) both;
+}
+/* STOP : un obturateur se referme sur le cœur. */
+.etat-arret .scene-coeur::after {
+  content: "";
+  position: absolute;
+  inset: 18%;
+  border-radius: 50%;
+  border: 2px solid rgb(255 90 79 / 0.7);
+  pointer-events: none;
+  animation: obturateur-hud 700ms var(--ease) both;
+}
+
+/* Cadran (Chronographe) */
+.cadran .lunette {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.1);
+  stroke-width: 1.5;
+}
+.cadran .chiffre-lunette {
+  fill: var(--encre-2);
+  font-family: var(--mono);
+  font-size: 19px;
+}
+.cadran .echelle {
+  fill: var(--or);
+  font-family: var(--mono);
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  animation: declic-hud 500ms var(--ease) both;
+}
+.cadran .piste-modele,
+.cadran .piste-outil {
+  stroke-width: 14;
+}
+.cadran .piste-accord {
+  stroke-width: 8;
+}
+.cadran .secteur {
+  stroke-width: 14;
+}
+.cadran .secteur.accord {
+  stroke-width: 8;
+}
+.cadran .index line {
+  stroke: var(--farine);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 4px rgb(255 255 255 / 0.6));
+}
+.cadran .index circle {
+  fill: var(--braise);
+  filter: drop-shadow(0 0 6px var(--braise));
+}
+.cadran:not(.actif) .index {
+  opacity: 0.6;
+}
+
+/* ---------- Conversation ---------- */
+.hud-conversation {
+  grid-area: fil;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 12px;
+}
+.hud-fil {
+  min-height: 0;
+  overflow: auto;
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 4px 6px;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.15) transparent;
+}
+.hud .fil {
+  gap: 16px;
+}
+.hud .message.utilisateur .bulle,
+.hud .message.utilisateur .texte {
+  background: rgb(255 255 255 / 0.07);
+  box-shadow: inset 0 0 0 1px var(--verre-trait);
+  color: var(--farine);
+}
+.hud .message.agent .texte {
+  font-size: var(--t-4);
+  line-height: 1.55;
+  color: var(--farine);
+}
+.hud .message.agent.en_cours .texte:not(:empty)::after {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  margin-left: 3px;
+  vertical-align: -0.15em;
+  background: var(--acier);
+  box-shadow: 0 0 10px var(--acier);
+  animation: curseur-hud 1s steps(2, start) infinite;
+}
+.hud .accueil h2,
+.hud .accueil-titre {
+  color: var(--farine);
+}
+.hud .suggestion,
+.hud .suggestions button {
+  background: rgb(255 255 255 / 0.05);
+  box-shadow: inset 0 0 0 1px var(--verre-trait);
+  color: var(--farine);
+}
+
+/* ---------- Dock : validation, STOP, saisie ---------- */
+.hud-dock {
+  display: grid;
+  gap: 10px;
+}
+.dock-ligne {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: end;
+  gap: 10px;
+}
+.hud .dock-ligne .stop {
+  height: 56px;
+  min-height: 56px;
+}
+.hud .saisie:focus-within {
+  box-shadow: inset 0 0 0 1px rgb(255 197 110 / 0.6), 0 0 24px rgb(255 197 110 / 0.12);
+}
+.hud .saisie textarea:focus-visible {
+  outline: none;
+}
+.hud .saisie {
+  background: rgb(0 0 0 / 0.25);
+  box-shadow: inset 0 0 0 1px var(--verre-trait);
+  color: var(--farine);
+}
+.hud .saisie textarea {
+  color: var(--farine);
+}
+.hud .stop.petit {
+  align-self: center;
+}
+.hud .stop.plein {
+  box-shadow: 0 0 0 1px rgb(255 90 79 / 0.6), 0 0 28px rgb(255 90 79 / 0.45);
+}
+.hud .validation {
+  background: linear-gradient(180deg, rgb(66 38 10 / 0.92), rgb(40 22 6 / 0.92));
+  backdrop-filter: blur(16px);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 197 110 / 0.55),
+    0 0 48px rgb(255 160 60 / 0.28);
+  color: var(--farine);
+  animation: arrivee-validation-hud 420ms var(--ease) both;
+}
+.hud .validation h2 {
+  color: var(--or);
+}
+.hud .validation .validation-commande,
+.hud .validation pre {
+  background: rgb(0 0 0 / 0.45);
+}
+
+/* ---------- Tiroir (demandes, détails) ---------- */
+.hud .tiroir {
+  background: rgb(10 13 17 / 0.94);
+  backdrop-filter: blur(18px);
+  color: var(--farine);
+  box-shadow: inset 0 0 0 1px var(--verre-trait);
+}
+.hud .tiroir > * + * {
+  margin-top: 18px;
+}
+
+/* ---------- Mises en page ---------- */
+/* Grand écran : l'agent et le journal à gauche, le chronographe et les étapes au centre, la conversation à droite. */
+.hud {
+  --coeur: min(calc(100vh - 400px), 37vw);
+}
+.hud.taille-large {
+  grid-template-columns: minmax(240px, 19vw) minmax(0, 1fr) minmax(360px, 29vw);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "barre barre barre"
+    "agent scene fil"
+    "journal run fil";
+}
+.hud.taille-large .panneau-agent {
+  grid-area: agent;
+}
+.hud.taille-large .panneau-journal {
+  grid-area: journal;
+  max-height: 300px;
+}
+.hud .panneau-demande {
+  grid-area: run;
+  max-height: 300px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 0 18px;
+  align-items: start;
+}
+.hud .panneau-demande .panneau-titre {
+  grid-column: 1 / -1;
+}
+.hud .panneau-demande .jetons {
+  margin-top: 0;
+}
+.hud-scene {
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px 46px;
+  justify-content: center;
+}
+.hud .scene-lecture {
+  justify-items: start;
+  text-align: left;
+  max-width: 260px;
+}
+/* Bandeau de santé en tête de la conversation, hors du fil défilant (recette U12). */
+.hud-conversation:has(> .bandeau) {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.hud .hud-conversation > .bandeau {
+  margin: 0;
+}
+.hud .hud-conversation {
+  padding: 14px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.035), transparent 30%), rgb(14 18 23 / 0.5);
+  box-shadow: inset 0 0 0 1px var(--verre-trait);
+}
+.hud .dock-ligne {
+  grid-template-columns: minmax(0, 1fr);
+}
+.hud .dock-ligne .stop {
+  order: 2;
+  width: 100%;
+}
+
+/* Écran moyen : deux colonnes, l'agent et le journal passent dans le tiroir « Détails ». */
+.hud.taille-moyen {
+  --coeur: min(calc(100vh - 410px), 34vw);
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 40vw);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "barre barre"
+    "scene fil"
+    "run fil";
+}
+
+/* Téléphone : une colonne ; petit chronographe à gauche, l'état à droite ; la conversation ; le dock sous le pouce. */
+.hud.taille-mobile {
+  --coeur: min(23vh, 44vw);
+  gap: 8px;
+  padding: 10px;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr);
+  grid-template-areas:
+    "barre"
+    "scene"
+    "fil";
+}
+.hud.taille-mobile .hud-scene {
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px 14px;
+  justify-content: start;
+}
+.hud.taille-mobile .lecture-etat {
+  font-size: var(--t-4);
+}
+.hud.taille-mobile .lecture-chrono {
+  font-size: var(--t-5);
+}
+.hud.taille-mobile .hud-conversation {
+  padding: 8px;
+}
+.hud.taille-mobile .hud-fil {
+  padding: 0;
+}
+.hud.taille-mobile .hud-conversation > .bandeau {
+  gap: 10px;
+  padding: 10px 12px;
+}
+.hud.taille-mobile .bandeau-details {
+  margin-top: 2px;
+}
+/* Bandeau présent au téléphone : le cadran se fait petit et la relance (Revérifier suffit) se tait,
+   pour que le bandeau entier, la saisie et STOP tiennent à l'écran, même en 320 px. */
+.hud.taille-mobile:has(.hud-conversation > .bandeau) {
+  --coeur: min(15vh, 30vw);
+}
+.hud.taille-mobile .bandeau-relance {
+  display: none;
+}
+.hud.taille-mobile .chiffre-lunette {
+  display: none;
+}
+/* Pendant une validation au téléphone : la carte et ses boutons d'abord, le cadran se fait petit. */
+.hud.taille-mobile:has(.validation) {
+  --coeur: min(15vh, 30vw);
+}
+.hud.taille-mobile .hud-dock:has(.validation) .saisie {
+  display: none;
+}
+.hud.taille-mobile .tiroir-run {
+  padding: 14px;
+  border-radius: 16px;
+  background: rgb(255 255 255 / 0.03);
+  box-shadow: inset 0 0 0 1px var(--verre-trait);
+}
+.hud.taille-mobile .tiroir-run .panneau-titre {
+  margin-bottom: 10px;
+}
+
+/* ---------- Mouvements ---------- */
+@keyframes tourne-hud {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes trace-hud {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes vacille-hud {
+  50% {
+    opacity: 0.55;
+  }
+}
+@keyframes appel-hud {
+  50% {
+    stroke: rgb(255 197 110 / 0.75);
+  }
+}
+@keyframes onde-hud {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.62);
+    opacity: 0;
+  }
+}
+@keyframes verrou-hud {
+  0% {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+@keyframes obturateur-hud {
+  from {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    transform: scale(1);
+    opacity: 0.35;
+  }
+}
+@keyframes declic-hud {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+@keyframes curseur-hud {
+  to {
+    visibility: hidden;
+  }
+}
+@keyframes arrivee-validation-hud {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 197 110 / 1),
+      0 0 90px rgb(255 160 60 / 0.6);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hud .etape-arc,
+  .hud .secteur {
+    stroke-dashoffset: 0;
+  }
+  .onde-outil,
+  .verrou {
+    display: none;
+  }
+}
+
+/* Son : un voyant, éteint par défaut ; l'état est porté par aria-pressed. */
+.bouton-son {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.son-voyant {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--cendre);
+}
+.bouton-son[aria-pressed="true"] .son-voyant {
+  background: var(--or);
+  box-shadow: 0 0 8px var(--or);
+}
+.hud.taille-mobile .lecture-apercu {
+  display: none;
+}
+
+/* Plateau du cadran : un disque sombre sous le réacteur, pour la profondeur. */
+.scene-coeur::before {
+  content: "";
+  position: absolute;
+  inset: 1%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(8 10 13 / 0) 38%, rgb(8 10 13 / 0.75) 72%, rgb(8 10 13 / 0.35) 100%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.05);
+}
+
+/* Légende du cadran : l'échelle du tour et la couleur de chaque piste. */
+.legende {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--t-1);
+  color: var(--encre-2);
+}
+.legende li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.legende-echelle {
+  font-family: var(--mono);
+  color: var(--or);
+  letter-spacing: 0.04em;
+}
+.legende-trait {
+  width: 18px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--c);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--c) 60%, transparent);
+}
+
+/* Titres de panneau : micro-étiquettes d'instrument. */
+.hud .hud-panneau h2,
+.hud .panneau-titre {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cendre);
+}
+.hud .agent-outils h2 {
+  font-family: var(--mono);
+}
+.hud .marque-nom {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* Journal : une étiquette par genre de ligne. */
+.hud .journal-marque {
+  min-width: 62px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--cendre);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
+}
+.hud .j-outil .journal-marque,
+.hud .j-outil_fin .journal-marque {
+  color: #ffb48a;
+  box-shadow: inset 0 0 0 1px rgb(255 106 43 / 0.5);
+}
+.hud .j-texte .journal-marque,
+.hud .j-demande .journal-marque {
+  color: var(--acier);
+  box-shadow: inset 0 0 0 1px rgb(124 196 255 / 0.45);
+}
+.hud .j-accord .journal-marque,
+.hud .j-decision .journal-marque {
+  color: var(--or);
+  box-shadow: inset 0 0 0 1px rgb(255 197 110 / 0.5);
+}
+.hud .j-stop .journal-marque,
+.hud .j-erreur .journal-marque {
+  color: #ff9a92;
+  box-shadow: inset 0 0 0 1px rgb(255 90 79 / 0.55);
+}
+.hud .j-fin .journal-marque {
+  color: #8fdcae;
+  box-shadow: inset 0 0 0 1px rgb(63 191 116 / 0.5);
+}
+
+/* Carte de validation : les deux choix ont le même poids (rien ne pousse à autoriser par réflexe). */
+.hud .validation h2:focus,
+.hud .validation h2:focus-visible {
+  outline: none;
+}
+.hud .validation:focus-within {
+  box-shadow:
+    inset 0 0 0 2px var(--or),
+    0 0 48px rgb(255 160 60 / 0.3);
+}
+.hud .validation button {
+  background: rgb(255 255 255 / 0.07);
+  box-shadow: inset 0 0 0 1px rgb(255 197 110 / 0.55);
+  color: var(--farine);
+}
+.hud .validation button:hover:not(:disabled) {
+  background: rgb(255 197 110 / 0.14);
+}
+
+/* STOP au repos : présent, discret ; rouge seulement pendant un run. */
+.hud .dock-ligne .stop.petit {
+  height: 40px;
+  min-height: 40px;
+  opacity: 0.6;
+  background: rgb(255 255 255 / 0.04);
+}
+
+/* Cadre de visée autour du dock. */
+.hud-dock {
+  position: relative;
+}
+
+.hud .journal-ligne {
+  grid-template-columns: auto auto minmax(0, 1fr);
+  grid-template-areas:
+    "heure marque ."
+    "texte texte texte";
+  align-items: center;
+  gap: 3px 8px;
+  padding: 6px 2px;
+  border-bottom: 1px solid rgb(255 255 255 / 0.05);
+}
+.hud .journal-heure {
+  grid-area: heure;
+}
+.hud .journal-marque {
+  grid-area: marque;
+}
+.hud .journal-texte {
+  grid-area: texte;
+}
+
+/* Indice de défilement : les panneaux qui débordent s'estompent en bas au lieu d'être coupés net. */
+.hud-panneau {
+  mask-image: linear-gradient(#000 calc(100% - 26px), rgb(0 0 0 / 0.4));
+}
+.hud .stop-touche {
+  font-size: 12.5px;
+}
+/* Pendant une validation au téléphone, la carte se limite et défile : la conversation garde de la place. */
+.hud.taille-mobile .hud-dock .validation {
+  max-height: 46dvh;
+  overflow: auto;
+}
+/* Doigts : 44 px de haut pour toutes les commandes. */
+@media (pointer: coarse) {
+  .bouton-hud,
+  .hud .bouton-outil,
+  .hud .voix button,
+  .hud .saisie button,
+  .hud .dock-ligne .stop.petit {
+    min-height: 44px;
+  }
+}
+
+.agent-erreur {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  font-size: var(--t-2);
+  color: #ffb4ad;
+}

@@ -1,0 +1,44 @@
+{
+  "name": "ottho-claude-agent",
+  "interface": {
+    "displayName": "Ressources Claude Agent (Ottho)"
+  },
+  "plugins": [
+    {
+      "name": "kits-claude-agent",
+      "source": {
+        "source": "local",
+        "path": "./plugins/kits-claude-agent"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "kit-nod",
+      "source": {
+        "source": "local",
+        "path": "./plugins/kit-nod"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "starter-interface-custom",
+      "source": {
+        "source": "local",
+        "path": "./plugins/starter-interface-custom"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

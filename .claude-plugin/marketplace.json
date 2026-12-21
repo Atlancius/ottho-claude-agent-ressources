@@ -1,0 +1,31 @@
+{
+  "name": "ottho-claude-agent",
+  "owner": {
+    "name": "Jeff Martini",
+    "url": "https://github.com/Atlancius/ottho-claude-agent-ressources"
+  },
+  "description": "Ressources de la formation Claude Agent d'Ottho Academy : kits des leçons, kit Nod et starter de l'interface custom.",
+  "plugins": [
+    {
+      "name": "kits-claude-agent",
+      "source": "./plugins/kits-claude-agent",
+      "description": "Installe dans ton dossier de travail le kit d'une leçon de la formation Claude Agent : coffre Obsidian du jour 3, kits des jours 4, 5 et 6, cas d'usage Hermes, orchestration.",
+      "version": "1.0.0",
+      "category": "formation"
+    },
+    {
+      "name": "kit-nod",
+      "source": "./plugins/kit-nod",
+      "description": "Installe le kit du module Nod : Nod v0.11.1 derrière Traefik sur ton VPS, vérification, sauvegarde datée, premiers réglages et livrable.",
+      "version": "1.0.0",
+      "category": "formation"
+    },
+    {
+      "name": "starter-interface-custom",
+      "source": "./plugins/starter-interface-custom",
+      "description": "Crée ton interface web pour piloter ton agent Hermes à partir du starter « Le comptoir » (Bun, Hono, React), testé contre Hermes v1.0.8.",
+      "version": "1.0.0",
+      "category": "formation"
+    }
+  ]
+}
