@@ -1,6 +1,6 @@
 {
   "name": "kits-formation-agent",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Kits de la formation Claude Agent d'Ottho Academy, vérifiés le 21/12/2026 pour Hermes v1.0.8 : coffre Obsidian du jour 3, administration du VPS (jour 4), gabarits de connaissances et de skills (jour 5), posture, incident et restauration (jour 6), cas d'usage Hermes, orchestration. Ton agent installe le kit du jour demandé dans ton dossier de travail, sans rien écraser.",
   "author": {
     "name": "Jeff Martini",

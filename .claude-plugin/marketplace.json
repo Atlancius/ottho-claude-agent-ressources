@@ -10,7 +10,7 @@
       "name": "kits-formation-agent",
       "source": "./kits-formation-agent",
       "description": "Installe dans ton dossier de travail le kit d'une leçon de la formation Claude Agent : coffre Obsidian du jour 3, kits des jours 4, 5 et 6, cas d'usage Hermes, orchestration.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "category": "formation"
     },
     {
