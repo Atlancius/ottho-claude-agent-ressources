@@ -5,10 +5,10 @@
   },
   "plugins": [
     {
-      "name": "kits-claude-agent",
+      "name": "kits-formation-agent",
       "source": {
         "source": "local",
-        "path": "./kits-claude-agent"
+        "path": "./kits-formation-agent"
       },
       "policy": {
         "installation": "AVAILABLE",

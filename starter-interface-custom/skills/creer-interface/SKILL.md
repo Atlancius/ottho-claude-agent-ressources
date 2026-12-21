@@ -1,6 +1,6 @@
 ---
 name: creer-interface
-description: Crée le projet d'interface web de l'élève à partir du starter « Le comptoir » du module « Créer son interface custom » (formation Claude Agent d'Ottho Academy) : copie dans un nouveau dossier, bun install, vérification, démarrage avec le faux Hermes, puis branchement sur le vrai Hermes ou déploiement derrière Traefik. Utiliser quand l'élève demande « crée mon interface à partir du starter », « installe le starter », ou veut lancer, vérifier ou déployer le starter.
+description: "Crée le projet d'interface web de l'élève à partir du starter « Le comptoir » du module « Créer son interface custom » (formation Claude Agent d'Ottho Academy) : copie dans un nouveau dossier, bun install, vérification, démarrage avec le faux Hermes, puis branchement sur le vrai Hermes ou déploiement derrière Traefik. Utiliser quand l'élève demande « crée mon interface à partir du starter », « installe le starter », ou veut lancer, vérifier ou déployer le starter."
 ---
 
 # Créer son interface à partir du starter

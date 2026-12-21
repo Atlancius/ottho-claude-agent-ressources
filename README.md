@@ -4,7 +4,7 @@ Trois plugins pour **Claude Code** et **Codex** qui livrent les ressources de la
 
 | Plugin | Ce qu'il installe | Phrase à dire à ton agent |
 |---|---|---|
-| `kits-claude-agent` | les kits des leçons : coffre Obsidian `kit-vault` (jour 3), administration accompagnée du VPS (jour 4), gabarits de connaissances et de skills (jour 5), posture, incident et restauration (jour 6), cas d'usage Hermes, orchestration | « Installe le kit du jour 5 » |
+| `kits-formation-agent` | les kits des leçons : coffre Obsidian `kit-vault` (jour 3), administration accompagnée du VPS (jour 4), gabarits de connaissances et de skills (jour 5), posture, incident et restauration (jour 6), cas d'usage Hermes, orchestration | « Installe le kit du jour 5 » |
 | `kit-nod` | le kit du module Nod : Nod v0.11.1 derrière le Traefik de ton VPS, vérification, sauvegarde datée, premiers réglages, livrable, voie bureau | « Installe le kit Nod » |
 | `starter-interface-custom` | le starter « Le comptoir » du module « Créer son interface custom » : un cockpit web pour piloter ton agent Hermes (Bun, Hono, React) | « Crée mon interface à partir du starter » |
 
@@ -15,17 +15,17 @@ Dans ton terminal, sur ton ordinateur (ou sur ton VPS si tu y travailles). Insta
 **Claude Code**
 
 ```bash
-claude plugin marketplace add https://github.com/Atlancius/ottho-claude-agent-ressources.git && claude plugin install kits-claude-agent@ottho-claude-agent
+claude plugin marketplace add https://github.com/Atlancius/ottho-claude-agent-ressources.git && claude plugin install kits-formation-agent@ottho-claude-agent
 claude plugin install kit-nod@ottho-claude-agent
 claude plugin install starter-interface-custom@ottho-claude-agent
 ```
 
-Puis lance `claude` dans ton dossier de travail et dis la phrase du tableau, ou tape le skill : `/kits-claude-agent:installer-kit`, `/kit-nod:installer-kit-nod`, `/starter-interface-custom:creer-interface`.
+Puis lance `claude` dans ton dossier de travail et dis la phrase du tableau, ou tape le skill : `/kits-formation-agent:installer-kit`, `/kit-nod:installer-kit-nod`, `/starter-interface-custom:creer-interface`.
 
 **Codex**
 
 ```bash
-codex plugin marketplace add https://github.com/Atlancius/ottho-claude-agent-ressources.git && codex plugin add kits-claude-agent@ottho-claude-agent
+codex plugin marketplace add https://github.com/Atlancius/ottho-claude-agent-ressources.git && codex plugin add kits-formation-agent@ottho-claude-agent
 codex plugin add kit-nod@ottho-claude-agent
 codex plugin add starter-interface-custom@ottho-claude-agent
 ```
@@ -44,7 +44,7 @@ Puis lance `codex` dans ton dossier de travail et dis la phrase du tableau. Pour
 
 | Dossier | Rôle |
 |---|---|
-| `kits-claude-agent/kits/` | les six kits, rangés par module (`j3/kit-vault`, `j4/kit`, `j5/kit`, `j6/kit`, `cas-usage/kit`, `orchestration/kit`) ; le skill est dans `kits-claude-agent/skills/installer-kit/` |
+| `kits-formation-agent/kits/` | les six kits, rangés par module (`j3/kit-vault`, `j4/kit`, `j5/kit`, `j6/kit`, `cas-usage/kit`, `orchestration/kit`) ; le skill est dans `kits-formation-agent/skills/installer-kit/` |
 | `kit-nod/kit/` | le kit Nod et son `README.md` (où va chaque fichier) ; le skill est dans `kit-nod/skills/installer-kit-nod/` |
 | `starter-interface-custom/starter/` | le starter complet, avec son `README.md`, son `CLAUDE.md` et ses tests ; le skill est dans `starter-interface-custom/skills/creer-interface/` |
 | `.claude-plugin/`, `.agents/plugins/`, `*/.claude-plugin/`, `*/.codex-plugin/` | manifestes pour Claude Code et Codex |
