@@ -2,7 +2,7 @@ Kit vérifié le 21/12/2026 pour Hermes v1.0.8.
 
 # Utiliser les gabarits de connaissances et de skills
 
-Ces fichiers sont des supports pédagogiques à personnaliser. Aucun compte n’est connecté, aucun outil n’est installé et aucun skill n’est actif du seul fait d’extraire le ZIP.
+Ces fichiers sont des supports pédagogiques à personnaliser. Aucun compte n’est connecté, aucun outil n’est installé et aucun skill n’est actif du seul fait d’installer le kit.
 
 | Fichier | Usage |
 |---|---|
