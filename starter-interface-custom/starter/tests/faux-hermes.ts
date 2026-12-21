@@ -97,7 +97,7 @@ export function demarrerFauxHermes({ cle, port = 0, modeCanonique = false, pasMs
     const texte = entree.toLowerCase();
     await attendre(pasMs);
     if (texte.includes("fournisseur")) {
-      // Panne vue en recette sur un vrai Hermes v1.0.8 sans fournisseur de modèle : run.failed en quelques secondes.
+      // Panne vue pendant nos tests sur un vrai Hermes v1.0.8 sans fournisseur de modèle : run.failed en quelques secondes.
       await attendre(pasMs * 4);
       return terminer(run, "failed", { error: "Hermes is not connected to any AI provider yet." });
     }
@@ -165,7 +165,7 @@ export function demarrerFauxHermes({ cle, port = 0, modeCanonique = false, pasMs
     }
     if (texte.includes("canonique")) {
       // Chemin « admission » de Hermes v1.0.8 (api_server_runs.py) : tool.completed sans durée (donc 0)
-      // et runtime nettoyé mais vide (model "", provider ""). Vu en recette sur le VPS le 21/12/2026.
+      // et runtime nettoyé mais vide (model "", provider ""). Vu sur un VPS, test du 21/12/2026.
       pousser(run, { event: "tool.started", tool: "terminal", preview: "sleep 40", tool_call_id: "call_c" });
       for (let i = 0; i < 6 && !run.stop; i++) await attendre(pasMs);
       pousser(run, { event: "tool.completed", tool: "terminal", duration: 0, error: run.stop, tool_call_id: "call_c", preview: "" });
@@ -295,7 +295,7 @@ export function demarrerFauxHermes({ cle, port = 0, modeCanonique = false, pasMs
       }
       if (req.method === "GET" && chemin === "/v1/toolsets") {
         // Forme réelle de Hermes v1.0.8 (`_handle_toolsets`) : une enveloppe { object, platform, data }.
-        // La doc montre un tableau nu ; la recette du 21/12 a vu l'enveloppe sur le vrai Hermes.
+        // La doc montre un tableau nu ; le test du 21/12/2026 a vu l'enveloppe sur le vrai Hermes.
         return json({ object: "list", platform: "api_server", data: [
           { name: "terminal", label: "Terminal", description: "Commandes shell", enabled: true, configured: true, tools: ["terminal", "process"] },
           { name: "file", label: "Fichiers", description: "Lire et écrire", enabled: true, configured: true, tools: ["read_file", "write_file", "patch", "search_files"] },
@@ -367,7 +367,7 @@ export function demarrerFauxHermes({ cle, port = 0, modeCanonique = false, pasMs
           });
         }
         if (req.method === "POST" && action === "stop") {
-          // Comme Hermes v1.0.8 (relevé en recette) : STOP sur un run terminé répond 200 avec le run.
+          // Comme Hermes v1.0.8 (relevé pendant nos tests) : STOP sur un run terminé répond 200 avec le run.
           if (run.termine) return json({ object: "hermes.run", run_id: run.id, status: run.statut });
           run.stop = true;
           run.statut = "stopping";
@@ -376,7 +376,7 @@ export function demarrerFauxHermes({ cle, port = 0, modeCanonique = false, pasMs
         }
         if (req.method === "POST" && action === "approval") {
           const c = (corps ?? {}) as Record<string, unknown>;
-          // Hermes v1.0.8 répond 400 invalid_params quand aucune validation n'attend (relevé en recette).
+          // Hermes v1.0.8 répond 400 invalid_params quand aucune validation n'attend (relevé pendant nos tests).
           if (!run.validation) return erreur(400, "invalid_params", "invalid_params");
           const choix = String(c.choice ?? "");
           if (modeCanonique) {

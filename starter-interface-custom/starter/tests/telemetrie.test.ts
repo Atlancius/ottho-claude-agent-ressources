@@ -5,7 +5,7 @@ import type { EvenementUi } from "../src/shared/evenements";
 
 const ev = (e: Etat, evenement: EvenementUi, a: number) => reduire(e, { type: "evenement", evenement, a });
 
-/** « Quelle heure est-il ? » : modèle, outil terminal, modèle qui écrit. Mesures proches de la recette (3,8 s). */
+/** « Quelle heure est-il ? » : modèle, outil terminal, modèle qui écrit. Mesures proches d'un vrai run (3,8 s). */
 function runHeure() {
   let e = reduire(etatInitial("s-12345678"), { type: "envoi", texte: "Quelle heure est-il ?", id: "r1", a: 1_000 });
   e = reduire(e, { type: "run_demarre", runId: "run_abc", a: 1_014 });

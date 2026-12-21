@@ -27,4 +27,4 @@ Aucun fichier à copier : l'application se télécharge depuis la page officiell
 4. Pour arrêter Nod : **Turn Off Nod** (fermer la fenêtre ne l'arrête pas).
 5. Pour effacer les données locales : **Settings → Privacy & data → Remove all data**.
 
-Vu en recette le 21/12/2026 sur un poste Windows : application v0.11.1 (éditeur n8n GmbH), réglages **Open at login** et **Keep this computer awake when plugged in** actifs, nom d'un Nod limité à 24 caractères.
+Vu pendant notre test du 21/12/2026 sur un poste Windows : application v0.11.1 (éditeur n8n GmbH), réglages **Open at login** et **Keep this computer awake when plugged in** actifs, nom d'un Nod limité à 24 caractères.

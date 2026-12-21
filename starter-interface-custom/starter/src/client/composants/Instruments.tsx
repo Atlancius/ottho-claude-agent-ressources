@@ -22,7 +22,7 @@ export function Alerte({ message, surFermer }: { message: string; surFermer: () 
 
 /** Hermes injoignable : une phrase simple pour la boulangère, le détail technique pour toi. */
 /**
- * Hermes injoignable, ou joignable mais qui refuse la clé du serveur (recette U11). Aucun nom de
+ * Hermes injoignable, ou joignable mais qui refuse la clé du serveur. Aucun nom de
  * variable de clé ici : ce texte part dans le navigateur.
  */
 export function BandeauSante({

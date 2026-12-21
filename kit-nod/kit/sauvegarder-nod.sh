@@ -7,7 +7,7 @@
 # puis relance ce qui tournait. Il refuse un dossier de destination qui existe déjà.
 # La sauvegarde contient le .env : jeton d'accès, clé du Vault, mot de passe de la base.
 # Copie-la hors du VPS et chiffre-la.
-# Testé sur VPS le 21/12/2026 (recette) : 29 secondes, huit éléments, services relancés.
+# Testé sur VPS le 21/12/2026 : 29 secondes, huit éléments, services relancés.
 # backup.sh lit l'entrée standard (docker compose exec -T) : on la lui ferme avec </dev/null,
 # sinon il avalerait la suite d'un script qui l'appellerait par un heredoc.
 

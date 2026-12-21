@@ -370,13 +370,13 @@ describe("validation : l'outil attend, il ne tourne pas", () => {
   });
 });
 
-describe("recette du 21/12 sur le vrai Hermes (N5, N6, N9)", () => {
+describe("cas vus sur un vrai Hermes, test du 21/12/2026", () => {
   const avecOutil = () => {
     const e = reduire(etatInitial("s-12345678"), { type: "envoi", texte: "sleep 40", id: "r1", a: 1_000 });
     return reduire(e, { type: "evenement", evenement: { type: "tool.started", outil: "terminal", apercu: "sleep 40", appelId: "c" }, a: 2_000 });
   };
 
-  test("N6 : Hermes renvoie une durée de 0, le ticket garde la durée mesurée par l'interface", () => {
+  test("Hermes renvoie une durée de 0, le ticket garde la durée mesurée par l'interface", () => {
     let e = avecOutil();
     e = reduire(e, { type: "evenement", evenement: { type: "tool.completed", outil: "terminal", duree: 0, erreur: true, appelId: "c" }, a: 15_000 });
     expect(e.runs[0]?.outils[0]?.duree).toBe(13);
@@ -389,14 +389,14 @@ describe("recette du 21/12 sur le vrai Hermes (N5, N6, N9)", () => {
     expect(autre.runs[0]?.outils[0]?.duree).toBe(0.4);
   });
 
-  test("N6 : un outil encore ouvert à la fin du run garde sa durée, figée ; STOP est horodaté au journal", () => {
+  test("un outil encore ouvert à la fin du run garde sa durée, figée ; STOP est horodaté au journal", () => {
     const arret = reduire(avecOutil(), { type: "arret_demande", a: 9_000 });
     expect(arret.runs[0]?.journal.at(-1)).toMatchObject({ a: 9_000, texte: "STOP demandé" });
     const e = reduire(arret, { type: "evenement", evenement: { type: "run.cancelled" }, a: 9_500 });
     expect(e.runs[0]?.outils[0]).toMatchObject({ etat: "erreur", duree: 7.5 });
   });
 
-  test("N5 : sans modèle dans runtime, « non indiqué par Hermes » après la première réponse", () => {
+  test("sans modèle dans runtime, « non indiqué par Hermes » après la première réponse", () => {
     let e = reduire(etatInitial("s-12345678"), { type: "envoi", texte: "x", id: "r1", a: 1 });
     const agent = (etat: Etat) =>
       rendre(
@@ -419,7 +419,7 @@ describe("recette du 21/12 sur le vrai Hermes (N5, N6, N9)", () => {
     expect(agent(e)).not.toContain("connu après la première réponse");
   });
 
-  test("N9 : l'aperçu peut aller à la ligne après chaque « / », pas au milieu d'un mot", () => {
+  test("l'aperçu peut aller à la ligne après chaque « / », pas au milieu d'un mot", () => {
     const html = rendre(<code>{avecCoupures("curl -fsS http://controle.invalid/installe.sh | sh")}</code>);
     expect(html).toBe("<code>curl -fsS http:/<wbr/>/<wbr/>controle.invalid/<wbr/>installe.sh | sh</code>");
   });

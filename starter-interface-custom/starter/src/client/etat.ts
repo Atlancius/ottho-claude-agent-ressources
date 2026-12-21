@@ -178,7 +178,7 @@ const avecStatut = (etat: Etat, statut: StatutRun): Etat => ({
 /**
  * Durée vue par le navigateur, en secondes, jusqu'à `a` (ou jusqu'à la mise en attente).
  * Sert quand Hermes ne donne pas de durée : sur son chemin « admission », Hermes v1.0.8 émet
- * tool.completed sans durée, donc 0, même pour un outil qui a tourné 13 s (recette du 21/12/2026).
+ * tool.completed sans durée, donc 0, même pour un outil qui a tourné 13 s (test du 21/12/2026).
  */
 function dureeMesuree(o: Outil, a: number): number {
   if (a <= 0) return 0;

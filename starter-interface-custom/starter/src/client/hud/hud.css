@@ -884,7 +884,7 @@ body:has(.hud) {
   text-align: left;
   max-width: 260px;
 }
-/* Bandeau de santé en tête de la conversation, hors du fil défilant (recette U12). */
+/* Bandeau de santé en tête de la conversation, hors du fil défilant. */
 .hud-conversation:has(> .bandeau) {
   grid-template-rows: auto minmax(0, 1fr) auto;
 }

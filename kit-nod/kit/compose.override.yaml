@@ -17,8 +17,8 @@
 # flux SSE sans tampon. Ce fichier exact a été validé par « docker compose config » (règle Host,
 # message clair si NOD_DOMAIN manque), sans être démarré tel quel.
 #
-# La recette a aussi montré que le compose officiel ne limite pas la mémoire de PostgreSQL :
-# ce fichier ajoute la limite qu'elle a utilisée (192 Mo ; base au repos : environ 70 Mo).
+# Nos tests ont aussi montré que le compose officiel ne limite pas la mémoire de PostgreSQL :
+# ce fichier ajoute la limite utilisée pendant ces tests (192 Mo ; base au repos : environ 70 Mo).
 
 services:
   server:
@@ -42,7 +42,7 @@ services:
       traefik.http.services.nod-vps.loadbalancer.passhostheader: "true"
 
   postgres:
-    # Valeur de la recette du 21/12/2026. Augmente-la si la base grossit ou si
+    # Valeur de notre test du 21/12/2026. Augmente-la si la base grossit ou si
     # « docker inspect -f '{{.State.OOMKilled}}' » répond true pour ce conteneur.
     mem_limit: 192m
 

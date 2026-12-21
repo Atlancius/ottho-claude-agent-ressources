@@ -1,6 +1,6 @@
 {
   "name": "kit-nod",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Kit du module Nod de la formation Claude Agent d'Ottho Academy : Nod v0.11.1 derrière le Traefik de ton VPS (compose.override.yaml), lignes à ajouter au .env, script de vérification, sauvegarde datée, premiers réglages, gabarit du livrable et voie bureau. Testé sur VPS le 21/12/2026.",
   "author": {
     "name": "Jeff Martini",

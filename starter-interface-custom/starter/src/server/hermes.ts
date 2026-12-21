@@ -41,7 +41,7 @@ export class ClientHermes {
 
   /**
    * GET /v1/capabilities : sert seulement à savoir si Hermes accepte la clé. `/health` ne demande
-   * aucune clé ; sans ce second appel, une mauvaise clé passerait pour « en ligne » (recette U11).
+   * aucune clé ; sans ce second appel, une mauvaise clé passerait pour « en ligne ».
    */
   verifierCle() {
     return this.appel("/v1/capabilities", {}, 5_000);
@@ -154,7 +154,7 @@ function lireUsage(v: unknown) {
     entree: nombre(v.input_tokens),
     sortie: nombre(v.output_tokens),
     total: nombre(v.total_tokens),
-    // Absent du run.completed réel (recette du 21/12) : null, jamais un faux 0 %.
+    // Absent du run.completed réel (test du 21/12/2026) : null, jamais un faux 0 %.
     cacheLu: typeof v.cache_read_tokens === "number" ? nombre(v.cache_read_tokens) : null,
     cacheEcrit: typeof v.cache_write_tokens === "number" ? nombre(v.cache_write_tokens) : null,
   };

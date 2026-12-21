@@ -111,7 +111,7 @@ describe("HUD : le cockpit plein écran", () => {
     expect(html).toContain("non indiqué par Hermes");
   });
 
-  test("recette U5 : sans champ de cache dans run.completed, « cache non fourni par Hermes », jamais 0 %", () => {
+  test("sans champ de cache dans run.completed, « cache non fourni par Hermes », jamais 0 %", () => {
     const usage = { entree: 19_400, sortie: 210, total: 19_610, cacheLu: null, cacheEcrit: null };
     const html = rendre(<Jetons usage={usage} partCache={null} jetonsParSeconde={null} enCours={false} />);
     expect(html).toContain("cache non fourni par Hermes");
@@ -121,7 +121,7 @@ describe("HUD : le cockpit plein écran", () => {
     expect(telemetrie(e.runs[0]!, 2_000).partCache).toBeNull();
   });
 
-  test("recette U4 : outils illisibles, le panneau le dit et propose de réessayer", () => {
+  test("outils illisibles, le panneau le dit et propose de réessayer", () => {
     const html = rendre(
       <PanneauAgent
         sante={{ hermes: "ok", latenceMs: 3 }}
@@ -140,13 +140,13 @@ describe("HUD : le cockpit plein écran", () => {
     expect(html).not.toContain("La liste arrive quand Hermes répond.");
   });
 
-  test("recette U11 : clé refusée, panneau, présence et bandeau le disent", () => {
+  test("clé refusée, panneau, présence et bandeau le disent", () => {
     const html = rendre(
       <PanneauAgent sante={{ hermes: "cle_refusee", latenceMs: 4 }} modele={null} reponseRecue={false} outils={null} enCours={[]} tokensConversation={null} />,
     );
     expect(html).toContain("Refuse la clé");
     expect(html).not.toContain("En ligne");
-    // Recette U13 : la liste n'est pas demandée quand la clé est refusée ; le panneau le dit.
+    // La liste n'est pas demandée quand la clé est refusée ; le panneau le dit.
     expect(html).toContain("Liste indisponible tant que Hermes refuse la clé.");
     expect(html).not.toContain("La liste arrive quand Hermes répond.");
     expect(etatPresence(etatInitial("s-12345678"), { ecoute: false, parle: false }, "cle_refusee")).toMatchObject({

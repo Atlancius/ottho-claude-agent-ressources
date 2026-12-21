@@ -1,7 +1,7 @@
 /**
  * Arrêt propre sur SIGTERM (`docker compose stop`) et SIGINT (Ctrl+C).
  * Dans le conteneur, Bun tourne en PID 1 : un signal sans gestionnaire y est ignoré, et Docker
- * tue le processus au bout de 10 s (code 137, constat U14 de la recette).
+ * tue le processus au bout de 10 s (code 137, vu pendant nos tests).
  */
 export type ServeurArretable = { stop(fermerConnexions?: boolean): Promise<void> };
 

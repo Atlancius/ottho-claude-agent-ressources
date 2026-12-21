@@ -269,7 +269,7 @@ describe("sécurité du serveur intermédiaire", () => {
     expect(await rep.json()).toMatchObject({ ui: "ok", hermes: "ok", latenceMs: expect.any(Number) });
   });
 
-  test("recette U11 : Hermes vivant mais qui refuse la clé, /api/sante le dit (pas « ok »)", async () => {
+  test("Hermes vivant mais qui refuse la clé, /api/sante le dit (pas « ok »)", async () => {
     const { app, faux } = monter({ cleClient: "une-autre-cle-0123456789abcdef0123456789" });
     const rep = await app.request("/api/sante");
     expect(await rep.json()).toMatchObject({ ui: "ok", hermes: "cle_refusee", latenceMs: expect.any(Number) });
@@ -320,7 +320,7 @@ describe("sécurité du serveur intermédiaire", () => {
   });
 });
 
-describe("arrêt propre (recette U14)", () => {
+describe("arrêt propre", () => {
   test("SIGTERM : coupe les connexions, sort en 0, une seule fois même si le signal revient", async () => {
     const appels: string[] = [];
     const arreter = arretPropre(

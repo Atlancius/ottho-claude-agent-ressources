@@ -17,14 +17,14 @@
       "name": "kit-nod",
       "source": "./kit-nod",
       "description": "Installe le kit du module Nod : Nod v0.11.1 derrière Traefik sur ton VPS, vérification, sauvegarde datée, premiers réglages et livrable.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "category": "formation"
     },
     {
       "name": "starter-interface-custom",
       "source": "./starter-interface-custom",
       "description": "Crée ton interface web pour piloter ton agent Hermes à partir du starter « Le comptoir » (Bun, Hono, React), testé contre Hermes v1.0.8.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "category": "formation"
     }
   ]

@@ -207,7 +207,7 @@ export function CockpitHud() {
       )}
 
       <div className="hud-conversation">
-      {/* Hors du fil défilant : au téléphone, le fil est trop court pour le montrer en entier (recette U12). */}
+      {/* Hors du fil défilant : au téléphone, le fil est trop court pour le montrer en entier. */}
       {(c.sante.hermes === "injoignable" || c.sante.hermes === "cle_refusee") && (
         <BandeauSante raison={c.sante.hermes} surReverifier={c.reverifierSante} />
       )}
