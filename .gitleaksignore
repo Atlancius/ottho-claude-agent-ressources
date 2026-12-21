@@ -1,2 +1,4 @@
 # Valeur factice d'un test du starter (masquage des secrets avant la lecture vocale) : 12 caractères hexadécimaux en suite descendante, aucune vraie clé.
 starter-interface-custom/starter/tests/masquage.test.ts:generic-api-key:9
+# Même valeur factice, à son ancien emplacement dans le premier commit (historique).
+46573ee27c90e3577ee829a05f97308e3948ab4b:plugins/starter-interface-custom/skills/creer-interface/starter/tests/masquage.test.ts:generic-api-key:9

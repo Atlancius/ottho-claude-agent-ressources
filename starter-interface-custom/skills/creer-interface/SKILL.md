@@ -10,7 +10,7 @@ Le starter est dans le dossier `starter/` à la racine du plugin, c'est-à-dire 
 ## 1. Créer le projet
 
 1. Demande le nom du dossier (par défaut `mon-interface`), créé dans le dossier de travail. S'il existe déjà et n'est pas vide, arrête-toi et demande un autre nom : tu n'écrases rien.
-2. Copie tout le contenu de `starter/` dans ce dossier, fichiers cachés compris (`.env.example`, `.gitignore`, `.dockerignore`).
+2. Copie tout le contenu de `starter/` dans ce dossier, fichiers cachés compris (`.env.example`, `.gitignore`, `.dockerignore`), en une seule commande que l'élève approuve : `cp -R "<chemin du starter>/." mon-interface/` sous macOS, Linux ou Git Bash ; `Copy-Item -Path "<chemin du starter>\*" -Destination mon-interface -Recurse -Force` sous Windows PowerShell. Ne recopie pas les fichiers un par un : `docs/exemple-faux-hermes.jpg` est une image.
 3. Si `git` est installé, propose `git init` puis un premier commit : `.gitignore` exclut déjà `.env`, `node_modules/` et `dist/`.
 
 ## 2. Installer et vérifier
