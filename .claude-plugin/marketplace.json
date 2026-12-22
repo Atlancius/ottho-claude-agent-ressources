@@ -17,7 +17,7 @@
       "name": "kit-nod",
       "source": "./kit-nod",
       "description": "Installe le kit du module Nod : Nod v0.11.1 derrière Traefik sur ton VPS, vérification, sauvegarde datée, premiers réglages et livrable.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "category": "formation"
     },
     {

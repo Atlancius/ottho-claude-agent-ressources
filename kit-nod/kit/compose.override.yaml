@@ -14,8 +14,9 @@
 #
 # Testé sur VPS le 21/12/2026 : un override équivalent (réseau partagé, mêmes labels sur « server »,
 # Traefik du VPS en mode hôte) a obtenu son certificat Let's Encrypt, 401 sans jeton, {"ok":true} avec,
-# flux SSE sans tampon. Ce fichier exact a été validé par « docker compose config » (règle Host,
-# message clair si NOD_DOMAIN manque), sans être démarré tel quel.
+# flux SSE sans tampon. Ce fichier exact a été démarré tel quel le 22/12/2026 avec Nod v0.11.1, sur
+# un vrai nom de domaine (celui que Hostinger donne au VPS, nod.srv123456.hstgr.cloud) : certificat
+# obtenu, 401 sans jeton, {"ok":true} avec, port 4310 fermé de l'extérieur.
 #
 # Nos tests ont aussi montré que le compose officiel ne limite pas la mémoire de PostgreSQL :
 # ce fichier ajoute la limite utilisée pendant ces tests (192 Mo ; base au repos : environ 70 Mo).
