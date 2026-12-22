@@ -4,7 +4,7 @@
     "name": "Jeff Martini",
     "url": "https://github.com/Atlancius/ottho-claude-agent-ressources"
   },
-  "description": "Ressources de la formation Claude Agent d'Ottho Academy : kits des leçons, kit Nod et starter de l'interface custom.",
+  "description": "Ressources de la formation Claude Agent d'Ottho Academy : kits des leçons, kit Nod, starter de l'interface custom et skill llm-wiki.",
   "plugins": [
     {
       "name": "kits-formation-agent",
@@ -25,6 +25,13 @@
       "source": "./starter-interface-custom",
       "description": "Crée ton interface web pour piloter ton agent Hermes à partir du starter « Le comptoir » (Bun, Hono, React), testé contre Hermes v1.0.8.",
       "version": "1.0.2",
+      "category": "formation"
+    },
+    {
+      "name": "llm-wiki",
+      "source": "./llm-wiki",
+      "description": "Skill llm-wiki de Hermes Agent (Nous Research, licence MIT), version 2.2.0 : ton agent construit et interroge une base de connaissance en fichiers markdown reliés entre eux, en citant ses sources. Redistribué par Ottho Academy pour Claude Code et Codex.",
+      "version": "1.0.0",
       "category": "formation"
     }
   ]

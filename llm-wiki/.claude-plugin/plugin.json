@@ -1,0 +1,20 @@
+{
+  "name": "llm-wiki",
+  "version": "1.0.0",
+  "description": "Skill llm-wiki de Hermes Agent (Nous Research, licence MIT), version 2.2.0 : ton agent construit et interroge une base de connaissance en fichiers markdown reliés entre eux, en citant ses sources. Redistribué par Ottho Academy pour Claude Code et Codex.",
+  "author": {
+    "name": "Nous Research (skill), Jeff Martini (plugin)",
+    "url": "https://github.com/Atlancius/ottho-claude-agent-ressources"
+  },
+  "homepage": "https://github.com/Atlancius/ottho-claude-agent-ressources",
+  "license": "MIT",
+  "keywords": [
+    "ottho",
+    "formation",
+    "claude-agent",
+    "wiki",
+    "markdown",
+    "connaissance",
+    "hermes"
+  ]
+}

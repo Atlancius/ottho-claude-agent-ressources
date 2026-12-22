@@ -1,0 +1,39 @@
+{
+  "name": "llm-wiki",
+  "version": "1.0.0",
+  "description": "Skill llm-wiki de Hermes Agent (Nous Research, licence MIT), version 2.2.0 : ton agent construit et interroge une base de connaissance en fichiers markdown reliés entre eux, en citant ses sources. Redistribué par Ottho Academy pour Claude Code et Codex.",
+  "author": {
+    "name": "Nous Research (skill), Jeff Martini (plugin)",
+    "url": "https://github.com/Atlancius/ottho-claude-agent-ressources"
+  },
+  "homepage": "https://github.com/Atlancius/ottho-claude-agent-ressources",
+  "license": "MIT",
+  "keywords": [
+    "ottho",
+    "formation",
+    "claude-agent",
+    "wiki",
+    "markdown",
+    "connaissance",
+    "hermes"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "LLM Wiki",
+    "shortDescription": "Une base de connaissance markdown que ton agent tient à jour et cite.",
+    "longDescription": "Le skill llm-wiki de Hermes Agent (Nous Research, MIT) : ton agent range tes sources, écrit des pages reliées entre elles, répond en citant ses pages et contrôle la cohérence du wiki. Le wiki est créé dans le dossier de WIKI_PATH, sinon dans ~/wiki.",
+    "developerName": "Nous Research",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/Atlancius/ottho-claude-agent-ressources",
+    "defaultPrompt": [
+      "Crée un wiki sur mon sujet.",
+      "Ajoute cette source à mon wiki.",
+      "Que dit mon wiki sur ce sujet ?"
+    ],
+    "brandColor": "#8B7CF6"
+  }
+}

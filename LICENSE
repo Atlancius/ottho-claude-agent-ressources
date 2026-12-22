@@ -8,6 +8,10 @@ custom, scripts, documentation et visuels.
 
 1. Propriété
 
+   Le dossier « llm-wiki » ne fait pas partie des Ressources : il vient de
+   Hermes Agent (Nous Research) et reste soumis à sa licence MIT, jointe dans
+   llm-wiki/LICENSE.
+
    Les Ressources sont la propriété exclusive de Jeff Martini (l'« Auteur »).
    Aucun droit n'est cédé. Seuls les droits d'usage décrits ci-dessous sont
    concédés.
