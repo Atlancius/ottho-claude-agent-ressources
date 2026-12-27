@@ -6,7 +6,7 @@ Ce gabarit sert à documenter ton propre besoin et tes réalisations. Remplace l
 
 - Besoin personnel : [ton besoin]
 - Date de la dernière observation : [date]
-- Environnement : [Hermes Agent, projet Hostinger et surface utilisés]
+- Environnement : [Hermes Agent, hébergeur, nom du projet et surface utilisés]
 - Version observée : [version/build si accessible]
 - Propriétaire de la fiche : [toi]
 

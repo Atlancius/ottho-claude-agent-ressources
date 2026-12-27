@@ -305,5 +305,3 @@ export function useCockpit() {
     reverifierSante: () => setTourSante((t) => t + 1),
   };
 }
-
-export type Cockpit = ReturnType<typeof useCockpit>;

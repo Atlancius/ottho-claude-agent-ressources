@@ -1,9 +1,11 @@
-/** Le nom de l'interface dans le cours : « Le comptoir », l'écran de la Boulangerie Durand. */
+import { MARQUE } from "../marque";
+
+/** Le nom de l'interface et de l'organisation, réglés dans `src/client/marque.ts`. */
 export function Marque() {
   return (
     <h1 className="marque">
-      <span className="marque-nom">Le comptoir</span>
-      <span className="marque-sous">Boulangerie Durand</span>
+      <span className="marque-nom">{MARQUE.nom}</span>
+      <span className="marque-sous">{MARQUE.organisation}</span>
     </h1>
   );
 }
@@ -20,9 +22,9 @@ export function Alerte({ message, surFermer }: { message: string; surFermer: () 
   );
 }
 
-/** Hermes injoignable : une phrase simple pour la boulangère, le détail technique pour toi. */
 /**
- * Hermes injoignable, ou joignable mais qui refuse la clé du serveur. Aucun nom de
+ * Hermes injoignable, ou joignable mais qui refuse la clé du serveur : une phrase simple
+ * pour la personne qui utilise l'interface, le détail technique pour toi. Aucun nom de
  * variable de clé ici : ce texte part dans le navigateur.
  */
 export function BandeauSante({
@@ -37,7 +39,7 @@ export function BandeauSante({
       <div>
         <p>
           <strong>{raison === "cle_refusee" ? "Hermes refuse la clé de l'interface." : "L'agent ne répond pas pour l'instant."}</strong>
-          <span className="bandeau-relance"> Le comptoir réessaie toutes les 30 secondes.</span>
+          <span className="bandeau-relance"> {MARQUE.nom} réessaie toutes les 30 secondes.</span>
         </p>
         <details className="bandeau-details">
           <summary>Détails techniques</summary>

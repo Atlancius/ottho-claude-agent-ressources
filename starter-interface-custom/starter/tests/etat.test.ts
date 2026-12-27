@@ -3,7 +3,6 @@ import {
   dernierRun,
   etatInitial,
   modeleConnu,
-  outilsDuRun,
   reduire,
   runActif,
   totalTokens,
@@ -45,7 +44,7 @@ describe("état de l'écran", () => {
       { type: "evenement", evenement: { type: "tool.started", outil: "terminal", apercu: "uptime", appelId: "b" } },
       { type: "evenement", evenement: { type: "tool.completed", outil: "terminal", duree: 0.1, erreur: true, appelId: "b" } },
     );
-    expect(outilsDuRun(e).map((o) => [o.cle, o.etat])).toEqual([
+    expect(dernierRun(e)?.outils.map((o) => [o.cle, o.etat])).toEqual([
       ["a", "en_cours"],
       ["b", "erreur"],
     ]);

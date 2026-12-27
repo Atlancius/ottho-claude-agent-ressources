@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: ${{ matrix.os }}, Bun ${{ matrix.bun }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        bun: ["1.4.5"]
+        include:
+          # La version qu'un élève installe aujourd'hui.
+          - os: ubuntu-latest
+            bun: "1.5.0"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: ${{ matrix.bun }}
+      - name: Commandes de copie, script du kit Nod, cohérence du dépôt
+        run: bun test ./tests/
+      - name: Dépendances du starter
+        working-directory: starter-interface-custom/starter
+        run: bun install --frozen-lockfile
+      - name: Starter (lint, types, tests, build, recherche de la clé)
+        working-directory: starter-interface-custom/starter
+        run: bun run verifie
+
+  controles:
+    name: Scripts, secrets, dépendances et Docker Compose
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GITLEAKS_VERSION: "8.30.1"
+      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+      NOD_TAG: nod-v0.11.4
+      NOD_COMMIT: 06ac45b156f514ab4f60ff5d8f19924de22c90ce
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # gitleaks relit tout l'historique.
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: "1.4.5"
+      - name: shellcheck
+        run: shellcheck kit-nod/kit/*.sh
+      - name: Recherche de secrets
+        run: |
+          archive="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -fsSL -o "$RUNNER_TEMP/$archive" "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/$archive"
+          echo "$GITLEAKS_SHA256  $RUNNER_TEMP/$archive" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" git --redact --no-banner .
+      - name: Failles connues des dépendances du starter
+        working-directory: starter-interface-custom/starter
+        run: bun audit
+      - name: Docker Compose, starter et kit Nod
+        run: |
+          git clone --quiet --depth 1 --branch "$NOD_TAG" https://github.com/n8n-io/nod.git "$RUNNER_TEMP/nod"
+          test "$(git -C "$RUNNER_TEMP/nod" rev-parse HEAD)" = "$NOD_COMMIT"
+          bun tests/compose.ts "$RUNNER_TEMP/nod"

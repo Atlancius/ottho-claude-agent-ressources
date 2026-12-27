@@ -12,6 +12,7 @@ Interface web maison qui pilote un agent Hermes via son API serveur. Navigateur 
 - Toute entrée externe passe par un schéma Zod (`src/shared/evenements.ts`).
 - Sans clé valide, le serveur ne démarre pas. Ne jamais ajouter de mode « sans clé ».
 - Pas de terminal web, pas de WebSocket ouvert sans authentification.
+- En local, le serveur n'écoute que sur `127.0.0.1` et n'accepte que `localhost` dans l'en-tête Host. `ADRESSE_ECOUTE=0.0.0.0` est réservé au conteneur, derrière Traefik.
 
 ## Méthode
 
@@ -24,6 +25,7 @@ Interface web maison qui pilote un agent Hermes via son API serveur. Navigateur 
 
 - `src/client/etat.ts` : tout l'état et la seule fonction qui le change (`reduire`), pure et testée.
 - `src/client/useCockpit.ts` : réseau, santé de Hermes, STOP (et Échap), validations, reprise après rechargement.
-- `src/client/Cockpit.tsx` : la mise en page (grand écran, écran moyen, téléphone) ; `src/client/composants/` : les briques (ticket, panneau du run, carte de validation, fil, saisie, demandes).
-- `src/client/styles.css` : jetons en tête de fichier (couleurs, six tailles de texte). Un seul élément sombre (le run), une seule carte pleine (la validation).
+- `src/client/marque.ts` : le nom affiché et l'organisation, à personnaliser.
+- `src/client/hud/CockpitHud.tsx` : la mise en page (grand écran, écran moyen, téléphone), avec le cadran, le réacteur et les panneaux du même dossier ; `src/client/composants/` : les briques communes (fil, saisie, carte de validation, journal, STOP).
+- `src/client/styles.css` : jetons en tête de fichier (couleurs, six tailles de texte) et styles des briques communes ; `src/client/hud/hud.css` : le cockpit sombre. Une seule carte pleine : la validation.
 - Chaque écran a un test de rendu dans `tests/ecrans.test.tsx`.

@@ -9,20 +9,28 @@ Le starter est dans le dossier `starter/` à la racine du plugin, c'est-à-dire 
 
 ## 1. Créer le projet
 
-1. Demande le nom du dossier (par défaut `mon-interface`), créé dans le dossier de travail. S'il existe déjà et n'est pas vide, arrête-toi et demande un autre nom : tu n'écrases rien.
-2. Copie tout le contenu de `starter/` dans ce dossier, fichiers cachés compris (`.env.example`, `.gitignore`, `.dockerignore`), en une seule commande que l'élève approuve : `cp -R "<chemin du starter>/." mon-interface/` sous macOS, Linux ou Git Bash ; `Copy-Item -Path "<chemin du starter>\*" -Destination mon-interface -Recurse -Force` sous Windows PowerShell. Ne recopie pas les fichiers un par un : `docs/exemple-faux-hermes.jpg` est une image.
-3. Si `git` est installé, propose `git init` puis un premier commit : `.gitignore` exclut déjà `.env`, `node_modules/` et `dist/`.
+1. Vérifie [Bun](https://bun.sh) : `bun --version` doit répondre 1.4.5 ou plus récent. S'il manque, donne à l'élève la commande d'installation officielle de son système et laisse-le la lancer.
+2. Demande le nom du dossier (par défaut `mon-interface`), créé dans le dossier de travail.
+3. Copie le starter avec le script du plugin, une seule commande que l'élève approuve, la même sous Windows, macOS et Linux. `<plugin>` est le chemin absolu de `../../` à partir du dossier de base de ce skill :
+
+   ```bash
+   bun "<plugin>/scripts/creer-projet.mjs" "mon-interface"
+   ```
+
+   Le script copie tout, fichiers cachés compris. Si le dossier existe déjà et n'est pas vide, il s'arrête sans rien copier : demande un autre nom, ne vide jamais le dossier de l'élève.
+4. Si `git` est installé, propose `git init` puis un premier commit : `.gitignore` exclut déjà `.env`, `node_modules/` et `dist/`.
+5. Demande le nom à afficher dans l'interface et celui de l'entreprise, et mets-les dans `src/client/marque.ts`.
 
 ## 2. Installer et vérifier
 
-Il faut [Bun](https://bun.sh) 1.4.5 ou plus récent (`bun --version`). S'il manque, donne à l'élève la commande d'installation officielle de son système et laisse-le la lancer.
+Dans le dossier du projet, une commande à la fois :
 
 ```bash
 bun install
 bun run verifie
 ```
 
-`verifie` enchaîne ESLint, TypeScript, les tests, le build et la recherche de la clé dans `dist/`. Attendu : tous les tests passent (103 dans la version livrée) et code de sortie 0. En cas d'échec, montre l'erreur exacte et corrige la cause avant d'aller plus loin.
+`verifie` enchaîne ESLint, TypeScript, les tests, le build et la recherche de la clé dans `dist/`. Attendu : aucun test en échec et code de sortie 0. En cas d'échec, montre l'erreur exacte et corrige la cause avant d'aller plus loin.
 
 ## 3. Voir l'interface sans Hermes
 
@@ -36,11 +44,11 @@ Puis ouvrir http://localhost:5173. Phrases d'essai du faux Hermes : « Prépare 
 
 Suis les sections « Démarrer en local avec ton vrai Hermes » et « Déployer sur ton VPS » du `README.md` du starter, dans l'ordre. Règles :
 
-- l'élève copie `.env.example` en `.env` et tape lui-même `HERMES_API_KEY` et la ligne `TRAEFIK_BASIC_AUTH` : tu ne demandes, n'affiches et ne recopies jamais ces valeurs ;
+- l'élève copie `.env.example` en `.env` et tape lui-même `HERMES_API_KEY` et la ligne `TRAEFIK_BASIC_AUTH`, et les lignes `CONTROLE_...` sur son ordinateur : tu ne demandes, n'affiches et ne recopies jamais ces valeurs ;
 - Hermes reste sans port publié : l'interface le joint par le réseau Docker interne ;
 - chaque commande sur le VPS est annoncée et attend l'accord de l'élève ;
 - le livrable se contrôle avec `bun run controle-livrable` (8 critères, décrits dans le README).
 
 ## Version
 
-Starter vérifié le 21/12/2026 : 103 tests sous Windows et Linux, déployé derrière Traefik contre Hermes v1.0.8. Versions figées dans `package.json` : n'en change une qu'avec une raison écrite.
+Starter 1.1.0 vérifié le 27/12/2026 : suite complète verte sous Windows et Linux, contre le faux Hermes. La version 1.0.0 a été déployée derrière Traefik contre Hermes v1.0.8 le 21/12/2026. Versions figées dans `package.json` : n'en change une qu'avec une raison écrite.

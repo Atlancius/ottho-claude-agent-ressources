@@ -2,7 +2,7 @@ Kit vérifié le 21/12/2026 pour Hermes v1.0.8.
 
 # Kit d’administration accompagnée (module 04)
 
-Ce kit sert à préparer les instructions de **Codex CLI ou Claude Code sur l’hôte du VPS Hostinger**. Le déploiement d’Hermes se fait avec **Hermes Agent dans le catalogue du Docker Manager**. Aucun fichier Compose concurrent n’est fourni ici.
+Ce kit sert à préparer les instructions de **Codex CLI ou Claude Code sur l’hôte de ton VPS**. Dans le cours, le VPS est chez Hostinger et Hermes se déploie avec **Hermes Agent dans le catalogue du Docker Manager** ; chez un autre hébergeur, remplace hPanel et le Docker Manager par les outils de ton panneau. Aucun fichier Compose concurrent n’est fourni ici.
 
 ## Choisir ton fichier
 
@@ -30,7 +30,7 @@ Avec Claude Code, garde tes consignes durables dans `CLAUDE.md` : depuis la vers
 
 ## Maintenir le panneau comme référence
 
-Pour les projets gérés par hPanel, utilise le panneau pour les opérations courantes. L’assistant peut lire des informations auxquelles son compte a accès, analyser un extrait nettoyé et guider l’opérateur. Il ne doit pas créer une seconde pile à côté du template ni remplacer une configuration générée sans méthode de gestion explicite.
+Pour les projets gérés par le panneau de ton hébergeur (hPanel chez Hostinger), utilise le panneau pour les opérations courantes. L’assistant peut lire des informations auxquelles son compte a accès, analyser un extrait nettoyé et guider l’opérateur. Il ne doit pas créer une seconde pile à côté du template ni remplacer une configuration générée sans méthode de gestion explicite.
 
 La sécurité détaillée du VPS, de Traefik et des agents est traitée au module 6. Ce kit n’est ni une politique de droits complète ni un audit de sécurité.
 

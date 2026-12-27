@@ -5,7 +5,7 @@ import { join } from "node:path";
 import type { Context, Next } from "hono";
 import { creerApp } from "../src/server/app";
 import { ClientHermes } from "../src/server/hermes";
-import { controlerLivrable, criteresValides, portOuvert } from "../scripts/controle-livrable";
+import { controlerLivrable, criteresValides, etatPort } from "../scripts/controle-livrable";
 import { CLE_TEST } from "./outils-test";
 import { demarrerFauxHermes } from "./faux-hermes";
 
@@ -13,8 +13,8 @@ import { demarrerFauxHermes } from "./faux-hermes";
  * Pile complète en local : faux Hermes, serveur de l'interface avec un « build » factice,
  * et un faux Traefik qui exige une authentification Basic devant l'interface.
  */
-const UTILISATEUR = "durand";
-const MOT_DE_PASSE = "fournil-2026";
+const UTILISATEUR = "toi";
+const MOT_DE_PASSE = "mot-de-passe-de-test";
 const ASSETS: Record<string, string> = {
   "/": '<!doctype html><html><head><script type="module" src="/assets/app.js"></script><link rel="stylesheet" href="/assets/app.css"></head><body></body></html>',
   "/assets/app.js": "console.log('interface')",
@@ -52,7 +52,7 @@ beforeAll(async () => {
   await libre.stop(true);
 
   depot = await mkdtemp(join(tmpdir(), "depot-eleve-"));
-  await writeFile(join(depot, "README.md"), `# Mon agent\n\n${"Interface de la Boulangerie Durand. ".repeat(10)}`);
+  await writeFile(join(depot, "README.md"), `# Mon agent\n\n${"Interface de démonstration de mon agent. ".repeat(10)}`);
   await writeFile(join(depot, ".env.example"), "HERMES_URL=\nHERMES_API_KEY=\n# commentaire=ok\n");
   await writeFile(join(depot, ".gitignore"), "node_modules/\n.env\n");
   await mkdir(join(depot, "docs"));
@@ -133,8 +133,22 @@ describe("script controle-livrable", () => {
     for (const n of [2, 3, 4, 5]) expect(statut(n)).toBe("echec");
   }, 30_000);
 
-  test("portOuvert distingue un port fermé d'un port ouvert", async () => {
-    expect(await portOuvert("127.0.0.1", portLibre, 1_000)).toBe(false);
-    expect(await portOuvert("127.0.0.1", faux.port ?? 0, 1_000)).toBe(true);
-  });
+  test("etatPort distingue un port fermé, un port ouvert et un hôte introuvable", async () => {
+    expect((await etatPort("127.0.0.1", portLibre, 1_000)).etat).toBe("ferme");
+    expect((await etatPort("127.0.0.1", faux.port ?? 0, 1_000)).etat).toBe("ouvert");
+    expect((await etatPort("nom-introuvable.invalid", 8642, 5_000)).etat).toBe("inconnu");
+  }, 10_000);
+
+  test("un nom d'hôte introuvable ne valide pas le critère 6", async () => {
+    const resultats = await controlerLivrable({
+      url: `http://127.0.0.1:${traefik.port}`,
+      hotePublic: "nom-introuvable.invalid",
+      portHermes: portLibre,
+      dossierDepot: depot,
+      delaiMs: 5_000,
+    });
+    const port = resultats.find((r) => r.numero === 6);
+    expect(port?.statut).toBe("echec");
+    expect(port?.detail).toContain("impossible à tester");
+  }, 30_000);
 });

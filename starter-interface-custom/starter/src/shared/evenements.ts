@@ -78,14 +78,12 @@ export const demandeMessageSchema = z.object({
     .regex(/^[A-Za-z0-9_-]{8,64}$/)
     .optional(),
 });
-export type DemandeMessage = z.infer<typeof demandeMessageSchema>;
 
 /** Corps accepté par `POST /api/runs/:id/validation`. */
 export const demandeValidationSchema = z.object({
   choix: z.enum(CHOIX_VALIDATION),
   requestId: z.string().min(1).max(256).optional(),
 });
-export type DemandeValidation = z.infer<typeof demandeValidationSchema>;
 
 /** Format d'un identifiant de run accepté dans une URL. */
 export const RUN_ID = /^[A-Za-z0-9_-]{1,128}$/;

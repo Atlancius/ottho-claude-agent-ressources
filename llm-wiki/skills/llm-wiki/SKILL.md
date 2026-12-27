@@ -12,6 +12,10 @@ metadata:
     related_skills: [obsidian, arxiv]
 ---
 
+<!-- Redistributed by Ottho Academy from Hermes Agent v1.0.8 (Nous Research, MIT license, see LICENSE in this plugin).
+     Modified: long dashes replaced with colons or commas. No word changed.
+     Original: https://github.com/NousResearch/hermes-agent/tree/v1.0.8/optional-skills/research/llm-wiki -->
+
 # Karpathy's LLM Wiki
 
 Build and maintain a persistent, compounding knowledge base as interlinked markdown files.

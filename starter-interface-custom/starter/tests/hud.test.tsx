@@ -11,6 +11,7 @@ import { PanneauAgent } from "../src/client/hud/PanneauAgent";
 import { telemetrie } from "../src/client/telemetrie";
 import { etatPresence, type Presence } from "../src/client/presence";
 import { BandeauSante } from "../src/client/composants/Instruments";
+import { MARQUE } from "../src/client/marque";
 
 const rendre = (el: React.ReactElement) => renderToStaticMarkup(el).replaceAll("&#x27;", "'");
 
@@ -40,7 +41,7 @@ describe("HUD : le cockpit plein écran", () => {
     test("premier affichage : marque, STOP éteint, présence muette, légende du cadran, rien de secret", () => {
       const html = rendre(<CockpitHud />);
       expect(html).toContain("1 tour = 10 s");
-      expect(html).toContain("Le comptoir");
+      expect(html).toContain(MARQUE.nom);
       expect(html).toContain("STOP, aucun run à arrêter");
       expect(html).toContain('aria-label="Présence de l\'agent"');
       expect(html).toContain('aria-pressed="false"');

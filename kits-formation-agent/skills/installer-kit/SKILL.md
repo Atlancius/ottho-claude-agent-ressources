@@ -28,7 +28,22 @@ Le dossier de travail est le dossier où tu as été lancé. Si c'est le dossier
 
 1. Liste les fichiers du kit, puis ceux qui existent déjà à destination.
 2. Fichier absent : copie-le. Fichier identique : passe. Fichier du même nom mais différent (par exemple le `README.md` du jour 4 et celui du cas d'usage, tous deux dans `kit/`) : n'écrase rien, installe ce kit en entier dans `kit-<dossier source>/` (par exemple `kit-cas-usage/`) et dis-le à l'élève.
-3. Copie avec tes outils de fichiers, ou en ligne de commande (`cp -R` sous macOS et Linux, `Copy-Item -Recurse` sous Windows PowerShell), en gardant les noms et l'arborescence.
+3. Copie avec tes outils de fichiers, en gardant les noms et l'arborescence, ou avec la commande du terminal que tu utilises. Remplace `<source>` par le chemin absolu du dossier source, et `kit` par la destination. Aucune des deux ne remplace un fichier déjà présent.
+
+   macOS, Linux ou Git Bash (selon la version de `cp`, code de sortie 1 quand un fichier déjà présent est laissé en place) :
+
+   ```bash
+   mkdir -p "kit"
+   cp -Rn "<source>/." "kit/"
+   ```
+
+   Windows, dans PowerShell ou l'invite de commandes (code de sortie 1 = fichiers copiés, 8 ou plus = erreur) :
+
+   ```powershell
+   robocopy "<source>" "kit" /E /XC /XN /XO
+   ```
+
+4. Relis la liste des fichiers à destination : tous ceux du kit doivent y être, fichiers cachés compris.
 
 ## 4. Rendre compte
 
@@ -39,4 +54,4 @@ Le dossier de travail est le dossier où tu as été lancé. Si c'est le dossier
 
 ## Version
 
-Kits vérifiés le 21/12/2026 pour Hermes v1.0.8 (et Paperclip v2026.1214.0 pour les fichiers qui en parlent). Chaque fichier porte cette ligne en tête.
+Kits vérifiés le 21/12/2026 pour Hermes v1.0.8 (et Paperclip v2026.1214.0 pour les fichiers qui en parlent). Chaque fichier Markdown des kits porte cette ligne ; les deux CSV ne la portent pas, pour rester lisibles dans un tableur.

@@ -16,7 +16,7 @@ Services supplémentaires et propriétaire : …
 
 | Accès | Compte/rôle | Protection | Preuve d’accès neuf | Secours et emplacement |
 |---|---|---|---|---|
-| hPanel | … | … | … | … |
+| Panneau de l’hébergeur (hPanel chez Hostinger) | … | … | … | … |
 | SSH humain | … | … | … | … |
 | Assistant hôte | … | … | … | … |
 | Hermes / Desktop | … | … | … | … |
@@ -29,7 +29,7 @@ Personnes admises sur la Webapp et Desktop : … (Hermes 1.0 n’a qu’un propr
 |---|---|---|---|---|---|
 | … | … | … | … | … | … |
 
-Portes à inventorier selon ton installation : SSH, hPanel, Webapp de la gateway, API server Hermes (port 8642, si activé), webhooks, dashboard/API Traefik, autres services.
+Portes à inventorier selon ton installation : SSH, panneau de l’hébergeur, Webapp de la gateway, API server Hermes (port 8642, si activé), webhooks, dashboard/API Traefik, autres services.
 DNS A/AAAA : … · Traefik existant : … · Réseau : … · Router/service/middlewares : …
 Port interne de la Webapp (`webapp.port`, 9120 dans le parcours du cours) et adresse d’écoute (`webapp.host`) : …
 TLS : … · Politique d’identités autorisées : … · WebSocket : …

@@ -70,7 +70,7 @@ Hermes fournit aussi `hermes backup -o FICHIER.zip` : il copie les bases SQLite 
 | Fichier connu retrouvé dans la copie | À compléter |
 | Exclusions ou erreurs | À compléter |
 
-Le snapshot Hostinger est un point de retour temporaire. Le parcours natif de restauration remplace le VPS concerné ; la documentation ne propose pas le téléchargement direct de ces sauvegardes. La cible indépendante ci-dessous utilise ta copie applicative préparée, sans supposer un bouton de clonage. [Sauvegardes et snapshots Hostinger](https://www.hostinger.com/support/1583232-how-to-back-up-or-restore-a-vps-at-hostinger/)
+Le snapshot de l’hébergeur est un point de retour temporaire. Chez Hostinger, l’hébergeur du cours, le parcours natif de restauration remplace le VPS concerné et la documentation ne propose pas le téléchargement direct de ces sauvegardes ; ailleurs, relève ces deux points dans la documentation de ton hébergeur. La cible indépendante ci-dessous utilise ta copie applicative préparée, sans supposer un bouton de clonage. [Sauvegardes et snapshots Hostinger](https://www.hostinger.com/support/1583232-how-to-back-up-or-restore-a-vps-at-hostinger/)
 
 ## 4. Barrière obligatoire avant le premier démarrage d’une cible
 

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Sauvegarde datée de Nod v0.11.1 avec le script officiel backup.sh.
+# Sauvegarde datée de Nod v0.11.4 avec le script officiel backup.sh.
 # À poser dans nod/deployment/self-host/, à côté de backup.sh, puis :
 #   sh sauvegarder-nod.sh
 #
@@ -7,7 +7,8 @@
 # puis relance ce qui tournait. Il refuse un dossier de destination qui existe déjà.
 # La sauvegarde contient le .env : jeton d'accès, clé du Vault, mot de passe de la base.
 # Copie-la hors du VPS et chiffre-la.
-# Testé sur VPS le 21/12/2026 : 29 secondes, huit éléments, services relancés.
+# Testé sur VPS le 21/12/2026 avec Nod v0.11.1 : 29 secondes, huit éléments, services relancés.
+# backup.sh est identique dans v0.11.4 (fichiers comparés le 27/12/2026).
 # backup.sh lit l'entrée standard (docker compose exec -T) : on la lui ferme avec </dev/null,
 # sinon il avalerait la suite d'un script qui l'appellerait par un heredoc.
 

@@ -69,7 +69,7 @@ Pour un agent passerelle, remplis ce tableau **sans jamais y écrire la clé** :
 
 | Champ du formulaire | Valeur retenue | État |
 |---|---|---|
-| API base URL | `http://hermes-agent:8642/p/NOM_PROFIL` (préparé, non testé sur la démonstration) | À compléter |
+| API base URL | `http://NOM_CONTENEUR_HERMES:8642/p/NOM_PROFIL` (préparé, non testé sur la démonstration) | À compléter |
 | API key | `API_SERVER_KEY` du profil, collée par toi au dernier moment | À compléter |
 | Paperclip API URL | `https://TON_SOUS_DOMAINE`, adresse publique autorisée | À compléter |
 | Session key strategy | Issue scoped | À compléter |
@@ -175,7 +175,7 @@ Répète-la une fois à blanc : pause faite puis levée par **Resume**, visible 
 | 3. Sous-agents Hermes | Conversation Hermes | `/agents`, puis `/stop` ; relis `delegation.auto_resume` (un enfant coupé reprendrait au redémarrage s’il vaut `true`) | Aucun enfant listé |
 | 4. Cron et boucles du profil | Shell du conteneur Hermes, puis conversation du profil en CLI ou terminal web (Desktop ne propose pas `/cron`) | `hermes -p NOM_PROFIL cron list`, puis `/cron pause ID` pour chaque tâche ; `/loop status`, puis `/loop pause` (ex-`/heartbeat`, qui n’exécute plus rien depuis Hermes 1.0) | Tâches et boucles en pause |
 | 5. Cartes Kanban du profil | Shell du conteneur Hermes | `hermes -p NOM_PROFIL kanban list --status running` (puis `ready`, `todo`, `triage`), et `kanban block ID_CARTE` pour chacune | Cartes bloquées |
-| 6. Appels de Paperclip vers Hermes | Hôte | `sudo docker network disconnect agents-bridge NOM_CONTENEUR_PAPERCLIP`, seulement après **Cancel** | Ce geste ne prouve pas l’arrêt : il bloque les nouveaux appels |
+| 6. Appels de Paperclip vers Hermes | Hôte | `sudo docker network disconnect NOM_RESEAU_COMMUN NOM_CONTENEUR_PAPERCLIP` (le réseau Docker partagé par Paperclip et Hermes), seulement après **Cancel** | Ce geste ne prouve pas l’arrêt : il bloque les nouveaux appels |
 | 7. Conteneur Hermes, clé exposée | Hôte ; console du fournisseur | `sudo docker compose stop` dans `/docker/NOM_PROJET_HERMES` ; révocation si fuite suspectée | Conteneur arrêté ; ton agent personnel l’est aussi |
 | 8. Projet Paperclip, dernier recours | Hôte | `sudo docker compose stop` dans `/docker/NOM_PROJET_PAPERCLIP` | Interface Paperclip arrêtée |
 

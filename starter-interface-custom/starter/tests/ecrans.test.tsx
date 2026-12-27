@@ -10,6 +10,7 @@ import { BoutonStop } from "../src/client/composants/BoutonStop";
 import { CarteValidation } from "../src/client/composants/CarteValidation";
 import { Fil, SUGGESTIONS, etiquetteAgent } from "../src/client/composants/Fil";
 import { BandeauSante, Marque } from "../src/client/composants/Instruments";
+import { MARQUE } from "../src/client/marque";
 import { ListeRuns } from "../src/client/composants/ListeRuns";
 import { Saisie } from "../src/client/composants/Saisie";
 import { avecCoupures } from "../src/client/composants/Coupures";
@@ -173,8 +174,11 @@ describe("contrôle : STOP et validation", () => {
 });
 
 describe("instruments et historique", () => {
-  test("marque : le nom de l'interface du cours, en titre de page", () => {
-    expect(rendre(<Marque />)).toMatch(/^<h1[^>]*>.*Le comptoir/);
+  test("marque : les noms réglés dans marque.ts, en titre de page", () => {
+    const html = rendre(<Marque />);
+    expect(html).toMatch(/^<h1[^>]*>/);
+    expect(html).toContain(MARQUE.nom);
+    expect(html).toContain(MARQUE.organisation);
   });
 
   test("santé, modèle et jetons de l'agent : en clair, ou expliqués quand on ne les a pas encore", () => {

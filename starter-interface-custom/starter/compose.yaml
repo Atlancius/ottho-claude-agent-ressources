@@ -5,7 +5,7 @@
 services:
   interface:
     build: .
-    image: interface-agent:1.0.0
+    image: interface-agent:1.1.0
     restart: unless-stopped
     # Seules les variables dont le serveur a besoin entrent dans le conteneur
     # (pas les noms Traefik ni la ligne d'authentification).
@@ -21,6 +21,8 @@ services:
       - no-new-privileges:true
     cap_drop:
       - ALL
+    # Traefik applique les middlewares dans l'ordre : la limite de débit passe avant le mot de passe,
+    # pour freiner aussi les essais de mots de passe.
     labels:
       - traefik.enable=true
       - traefik.docker.network=${RESEAU_TRAEFIK:?Définis RESEAU_TRAEFIK dans .env}
@@ -28,7 +30,7 @@ services:
       - traefik.http.routers.${NOM_PILE:-interface-agent}.entrypoints=${TRAEFIK_ENTRYPOINT:?Définis TRAEFIK_ENTRYPOINT dans .env}
       - traefik.http.routers.${NOM_PILE:-interface-agent}.tls=true
       - traefik.http.routers.${NOM_PILE:-interface-agent}.tls.certresolver=${TRAEFIK_CERTRESOLVER:?Définis TRAEFIK_CERTRESOLVER dans .env}
-      - traefik.http.routers.${NOM_PILE:-interface-agent}.middlewares=${NOM_PILE:-interface-agent}-auth,${NOM_PILE:-interface-agent}-debit
+      - traefik.http.routers.${NOM_PILE:-interface-agent}.middlewares=${NOM_PILE:-interface-agent}-debit,${NOM_PILE:-interface-agent}-auth
       - traefik.http.middlewares.${NOM_PILE:-interface-agent}-auth.basicauth.users=${TRAEFIK_BASIC_AUTH:?Définis TRAEFIK_BASIC_AUTH dans .env}
       - traefik.http.middlewares.${NOM_PILE:-interface-agent}-debit.ratelimit.average=20
       - traefik.http.middlewares.${NOM_PILE:-interface-agent}-debit.ratelimit.period=1s

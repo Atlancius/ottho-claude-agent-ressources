@@ -79,7 +79,7 @@ Retour arrière écrit : ÉTAPES_DU_RETOUR
 État : [ÉTAT]
 ```
 
-Exemple de preuve complète, obtenue sur le serveur de démonstration le 24 septembre 2026 (Hermes 0.21.3) : la clé du profil `paperclip-worker` ouvre son préfixe `/p/paperclip-worker/` (200) et reste refusée sur le profil par défaut (401). Une preuve positive et un contrôle négatif : c’est le format à reproduire chez toi.
+Exemple de preuve complète, obtenue sur le serveur de démonstration le 24 septembre 2026 (Hermes 0.21.3) : la clé du profil réservé à Paperclip ouvre son préfixe `/p/NOM_PROFIL/` (200) et reste refusée sur le profil par défaut (401). Une preuve positive et un contrôle négatif : c’est le format à reproduire chez toi.
 
 ## 5. Run Paperclip relu de bout en bout
 

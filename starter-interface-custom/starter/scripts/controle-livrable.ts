@@ -1,12 +1,11 @@
 /**
  * Contrôle du livrable final du module « Créer son interface custom ».
  *
- * Usage, depuis le dossier de ton dépôt :
- *   CONTROLE_URL=https://agent.tondomaine.fr \
- *   CONTROLE_UTILISATEUR=toi CONTROLE_MOT_DE_PASSE='...' \
+ * Usage, depuis le dossier de ton dépôt, sur ton ordinateur : remplis les lignes CONTROLE_... de ton
+ * .env (Bun le lit tout seul, sous Windows, macOS et Linux), puis lance :
  *   bun run controle-livrable
  *
- * HERMES_API_KEY (lue dans ton .env local par Bun) sert seulement à chercher des fuites :
+ * HERMES_API_KEY (lue dans le même .env) sert seulement à chercher des fuites :
  * elle n'est jamais affichée ni envoyée.
  *
  * Les 8 critères :
@@ -110,17 +109,30 @@ async function poster(s: Session, chemin: string, corps: unknown) {
   });
 }
 
-export function portOuvert(hote: string, port: number, delaiMs = 3_000): Promise<boolean> {
+export type EtatPort = { etat: "ouvert" | "ferme" | "inconnu"; raison: string };
+
+/** Codes qui prouvent que la machine (ou son pare-feu) a refusé la connexion. */
+const REFUS = new Set(["ECONNREFUSED", "ECONNRESET", "EHOSTUNREACH"]);
+
+/**
+ * Un port n'est « fermé » que si la machine refuse ou laisse la demande sans réponse.
+ * Un nom introuvable ou un réseau coupé ne prouve rien : le contrôle doit alors échouer.
+ */
+export function etatPort(hote: string, port: number, delaiMs = 3_000): Promise<EtatPort> {
   return new Promise((resoudre) => {
     const socket = new Socket();
-    const finir = (ouvert: boolean) => {
+    const finir = (etat: EtatPort["etat"], raison: string) => {
       socket.destroy();
-      resoudre(ouvert);
+      resoudre({ etat, raison });
     };
     socket.setTimeout(delaiMs);
-    socket.once("connect", () => finir(true));
-    socket.once("timeout", () => finir(false));
-    socket.once("error", () => finir(false));
+    socket.once("connect", () => finir("ouvert", "accepte les connexions"));
+    socket.once("timeout", () => finir("ferme", "ne répond pas"));
+    socket.once("error", (err: NodeJS.ErrnoException) => {
+      const code = err.code ?? "erreur inconnue";
+      if (REFUS.has(code)) finir("ferme", "refuse la connexion");
+      else finir("inconnu", `est impossible à tester (${code})`);
+    });
     socket.connect(port, hote);
   });
 }
@@ -262,8 +274,8 @@ export async function controlerLivrable(options: OptionsControle): Promise<Resul
   // 6. Le port de Hermes est fermé depuis Internet.
   const hote = options.hotePublic ?? new URL(url).hostname;
   const port = options.portHermes ?? 8642;
-  const ouvert = await portOuvert(hote, port);
-  noter(6, `Port ${port} fermé depuis Internet`, ouvert ? "echec" : "ok", ouvert ? `${hote}:${port} accepte les connexions` : `${hote}:${port} ne répond pas`);
+  const { etat, raison } = await etatPort(hote, port);
+  noter(6, `Port ${port} fermé depuis Internet`, etat === "ferme" ? "ok" : "echec", `${hote}:${port} ${raison}`);
 
   // 7. Aucune trace de la clé dans le bundle servi.
   try {
@@ -305,7 +317,7 @@ export function criteresValides(resultats: Resultat[]): number {
 if (import.meta.main) {
   const url = process.env.CONTROLE_URL;
   if (!url) {
-    console.error("Définis CONTROLE_URL (ex. https://agent.tondomaine.fr).");
+    console.error("Remplis CONTROLE_URL dans .env (ex. https://agent.tondomaine.fr).");
     process.exit(2);
   }
   const resultats = await controlerLivrable({
@@ -313,6 +325,7 @@ if (import.meta.main) {
     utilisateur: process.env.CONTROLE_UTILISATEUR,
     motDePasse: process.env.CONTROLE_MOT_DE_PASSE,
     cleHermes: process.env.HERMES_API_KEY,
+    hotePublic: process.env.CONTROLE_IP_VPS || undefined,
   });
   const libelles: Record<Statut, string> = { ok: "OK    ", echec: "ÉCHEC ", ignore: "IGNORÉ" };
   for (const r of resultats) console.log(`${libelles[r.statut]} ${r.numero}. ${r.critere} : ${r.detail}`);

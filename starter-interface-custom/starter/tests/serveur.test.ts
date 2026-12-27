@@ -40,14 +40,25 @@ describe("configuration (fail closed)", () => {
 
   test("accepte une configuration complète", () => {
     const c = lireConfig({ HERMES_URL: "http://hermes:8642/", HERMES_API_KEY: CLE_TEST, PORT: "3000" });
-    expect(c).toEqual({ hermesUrl: "http://hermes:8642", hermesCle: CLE_TEST, port: 3000 });
+    expect(c).toEqual({
+      hermesUrl: "http://hermes:8642",
+      hermesCle: CLE_TEST,
+      port: 3000,
+      adresseEcoute: "127.0.0.1",
+    });
+  });
+
+  test("n'écoute sur le réseau que si ADRESSE_ECOUTE le demande, sans faute de frappe", () => {
+    const base = { HERMES_URL: "http://hermes:8642", HERMES_API_KEY: CLE_TEST };
+    expect(lireConfig({ ...base, ADRESSE_ECOUTE: "0.0.0.0" }).adresseEcoute).toBe("0.0.0.0");
+    expect(() => lireConfig({ ...base, ADRESSE_ECOUTE: "0.0.0" })).toThrow("ADRESSE_ECOUTE");
   });
 });
 
 describe("chat en streaming via /v1/chat/completions", () => {
   test("relaie le texte et l'outil, avec la clé et la session côté serveur", async () => {
     const { app, faux } = monter();
-    const rep = await app.request("/api/chat", json({ message: "Quelle heure est-il ?", sessionId: "session-boulangerie" }));
+    const rep = await app.request("/api/chat", json({ message: "Quelle heure est-il ?", sessionId: "session-demo1234" }));
     expect(rep.headers.get("content-type")).toContain("text/event-stream");
     const evs = await lireEvenements(rep);
     expect(types(evs)).toContain("tool.started");
@@ -55,7 +66,7 @@ describe("chat en streaming via /v1/chat/completions", () => {
     expect(evs.at(-1)).toEqual({ type: "run.completed", sortie: "Bonjour depuis le faux Hermes." });
     const appel = faux.appels.find((a) => a.chemin === "/v1/chat/completions");
     expect(appel?.autorise).toBe(true);
-    expect(appel?.sessionId).toBe("session-boulangerie");
+    expect(appel?.sessionId).toBe("session-demo1234");
   });
 });
 
@@ -134,9 +145,9 @@ describe("runs : texte, outils, fin", () => {
   test("la session est transmise à Hermes", async () => {
     const { app, faux } = monter();
     await runComplet(app, "Bonjour");
-    const rep = await app.request("/api/runs", json({ message: "Encore", sessionId: "durand-12345678" }));
+    const rep = await app.request("/api/runs", json({ message: "Encore", sessionId: "session-12345678" }));
     expect(rep.status).toBe(202);
-    expect(faux.appels.at(-1)?.corps).toEqual({ input: "Encore", session_id: "durand-12345678" });
+    expect(faux.appels.at(-1)?.corps).toEqual({ input: "Encore", session_id: "session-12345678" });
   });
 });
 

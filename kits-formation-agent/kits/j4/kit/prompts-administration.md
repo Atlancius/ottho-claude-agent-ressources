@@ -6,7 +6,7 @@ Ces formulations servent à expliquer ton intention. Elles ne changent pas les d
 
 ## Comprendre où l’on travaille
 
-> Nous sommes dans une session ouverte depuis la Console Web du VPS Hostinger. Aide-moi à confirmer la machine, le compte et le dossier courant à partir de lectures limitées. Explique chaque constat. Si tu ne peux pas établir que nous sommes sur l’hôte, indique la vérification manquante. Ne modifie rien et ne demande pas de droits supplémentaires.
+> Nous sommes dans une session ouverte depuis la console web de mon VPS chez [hébergeur]. Aide-moi à confirmer la machine, le compte et le dossier courant à partir de lectures limitées. Explique chaque constat. Si tu ne peux pas établir que nous sommes sur l’hôte, indique la vérification manquante. Ne modifie rien et ne demande pas de droits supplémentaires.
 
 ## Construire mon inventaire
 
@@ -18,11 +18,11 @@ Ces formulations servent à expliquer ton intention. Elles ne changent pas les d
 
 ## Préparer une modification
 
-> Je souhaite [résultat personnel concret] sur [objet exact]. Les projets sont gérés par hPanel. Vérifie d’abord les informations disponibles et les dépendances. Présente une proposition avec état initial, cible, changement précis, interruption possible, données à préserver, preuve de réussite et reprise. Privilégie les gestes courants du panneau. Arrête-toi à la proposition : je dois comprendre et valider avant toute modification.
+> Je souhaite [résultat personnel concret] sur [objet exact]. Les projets sont gérés par [panneau de l’hébergeur, par exemple hPanel]. Vérifie d’abord les informations disponibles et les dépendances. Présente une proposition avec état initial, cible, changement précis, interruption possible, données à préserver, preuve de réussite et reprise. Privilégie les gestes courants du panneau. Arrête-toi à la proposition : je dois comprendre et valider avant toute modification.
 
 ## Valider un geste compris
 
-> Je valide uniquement [geste précis] sur [cible exacte], dans les conditions suivantes : [conditions comprises]. La vérification attendue est [constat]. La reprise prévue est [méthode disponible]. Si le geste exige des droits absents ou si l’état réel diffère, arrête-toi et explique. Si l’action doit être faite dans hPanel, guide-moi ; ne prétends pas l’avoir exécutée toi-même.
+> Je valide uniquement [geste précis] sur [cible exacte], dans les conditions suivantes : [conditions comprises]. La vérification attendue est [constat]. La reprise prévue est [méthode disponible]. Si le geste exige des droits absents ou si l’état réel diffère, arrête-toi et explique. Si l’action doit être faite dans le panneau de l’hébergeur, guide-moi ; ne prétends pas l’avoir exécutée toi-même.
 
 ## Contrôler le résultat
 

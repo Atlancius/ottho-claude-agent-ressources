@@ -1,10 +1,12 @@
-Licence Ottho Claude Agent Ressources, version 1.0 (21 décembre 2026)
+Licence Ottho Claude Agent Ressources, version 1.1 (27 décembre 2026)
 
 Copyright (c) 2026 Jeff Martini. Tous droits réservés.
 
 Ottho Claude Agent Ressources (les « Ressources ») désigne l'ensemble des
-fichiers de ce dépôt : plugins, skills, kits, kit Nod, starter de l'interface
-custom, scripts, documentation et visuels.
+fichiers du dépôt https://github.com/Atlancius/ottho-claude-agent-ressources :
+plugins, skills, kits, kit Nod, starter de l'interface custom, scripts,
+documentation et visuels. Ce fichier est repris à l'identique dans chaque
+plugin concerné et dans le starter.
 
 1. Propriété
 
@@ -37,7 +39,8 @@ custom, scripts, documentation et visuels.
 
 4. Interdits
 
-   Sauf accord écrit de l'Auteur, il est interdit :
+   Sauf accord écrit de l'Auteur, et sous réserve de l'article 5, il est
+   interdit :
 
    a. de vendre, louer ou sous-licencier les Ressources, en tout ou partie ;
    b. de les publier ou de les redistribuer, en tout ou partie, y compris
@@ -49,6 +52,16 @@ custom, scripts, documentation et visuels.
 
    Les notes, configurations, agents, interfaces et contenus que vous créez
    avec les Ressources vous appartiennent, ou appartiennent à votre client.
+
+   L'interface que vous bâtissez à partir du starter est à vous, y compris le
+   code du starter qu'elle contient encore. Vous pouvez l'héberger, publier
+   son code, la vendre, la remettre à un client et choisir sa licence.
+
+   Le starter lui-même ne se republie pas : vous ne pouvez pas diffuser une
+   copie inchangée du starter, ni une copie dont seuls le nom, les textes ou
+   les couleurs ont changé. Remettre votre interface à votre client reste
+   permis dans tous les cas.
+
    Les logiciels tiers utilisés (par exemple Hermes Agent, Nod, Docker,
    Traefik, Bun, Hono, React, Obsidian, Paperclip) restent soumis à leur
    propre licence.

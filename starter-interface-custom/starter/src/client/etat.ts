@@ -132,9 +132,6 @@ export const runActif = (etat: Etat) => etat.statutRun !== "inactif";
 /** Le run en cours, ou le dernier terminé. */
 export const dernierRun = (etat: Etat): Run | null => etat.runs.at(-1) ?? null;
 
-/** Les outils du run en cours (ou du dernier run). */
-export const outilsDuRun = (etat: Etat): Outil[] => dernierRun(etat)?.outils ?? [];
-
 /** Tokens cumulés de la conversation, si Hermes les a donnés. */
 export function totalTokens(etat: Etat): number | null {
   const avec = etat.runs.filter((r) => r.usage !== null);

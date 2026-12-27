@@ -21,6 +21,8 @@ RUN bun run build
 FROM base AS final
 ENV NODE_ENV=production
 ENV PORT=3000
+# Dans le conteneur, le serveur doit être joignable par Traefik ; aucun port n'est publié (compose.yaml).
+ENV ADRESSE_ECOUTE=0.0.0.0
 COPY --from=deps-prod /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
 COPY package.json ./

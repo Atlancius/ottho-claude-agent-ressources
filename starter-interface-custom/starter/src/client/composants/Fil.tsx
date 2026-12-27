@@ -69,7 +69,7 @@ export function Fil({ messages, runs, envoiBloque, surSuggestion }: Props) {
       <div className="accueil">
         <h2>Que prépare-t-on ce matin&nbsp;?</h2>
         <p>
-          L'agent travaille sur le serveur de la boulangerie. Tu vois chaque outil qu'il lance, et aucune commande sensible
+          L'agent travaille sur ton serveur. Tu vois chaque outil qu'il lance, et aucune commande sensible
           ne part sans ton accord.
         </p>
         <ul className="suggestions" aria-label="Exemples de demandes">

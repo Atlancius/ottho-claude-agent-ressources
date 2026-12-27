@@ -8,7 +8,7 @@ Module 06 · Ottho · gabarit privé à préparer avec tes ressources réelles, 
 
 | Besoin | Ton chemin exact, sans secret | Responsable / secours |
 |---|---|---|
-| Accéder à hPanel et au secours | À compléter | À compléter |
+| Accéder au panneau de l’hébergeur (hPanel chez Hostinger) et au secours | À compléter | À compléter |
 | Identifier le VPS et le projet actif | À compléter | À compléter |
 | Arrêter le processus Hermes dans son gestionnaire réel | À compléter | À compléter |
 | Suspendre gateways, crons, boucles `/loop` et tâches | À compléter | À compléter |
@@ -63,7 +63,7 @@ Préserve un contrôle humain de confiance quand la situation le permet. Ne donn
 |---|---|---|---|
 | À compléter | À compléter | À compléter | À compléter |
 
-Pour chaque copie de trace, note : source, intervalle couvert, emplacement protégé, personne qui collecte et éventuel contrôle d’intégrité. Sources possibles selon ton installation : SSH, hPanel, Traefik, Docker, Hermes, tâche, gateway et fournisseur destinataire.
+Pour chaque copie de trace, note : source, intervalle couvert, emplacement protégé, personne qui collecte et éventuel contrôle d’intégrité. Sources possibles selon ton installation : SSH, panneau de l’hébergeur, Traefik, Docker, Hermes, tâche, gateway et fournisseur destinataire.
 
 - Préserve les traces utiles avant rotation ou nettoyage.
 - Évite les exports complets de variables, de configurations secrètes et de conversations.

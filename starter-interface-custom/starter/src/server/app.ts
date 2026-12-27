@@ -18,13 +18,32 @@ export type OptionsApp = {
   hermes: ClientHermes;
   /** Middleware de fichiers statiques (le build Vite) ; absent en dev et dans les tests. */
   statique?: { fichiers: MiddlewareHandler; index: MiddlewareHandler };
+  /**
+   * Vrai dans le conteneur seulement : Traefik a déjà choisi le domaine et vérifié le mot de passe.
+   * Faux (par défaut) : seules les adresses locales sont acceptées dans l'en-tête Host.
+   */
+  derriereTraefik?: boolean;
   /** Écrit une ligne de journal. Jamais le contenu des messages. */
   journal?: (ligne: string) => void;
   /** Intervalle des commentaires `: keepalive` vers le navigateur. */
   keepaliveMs?: number;
 };
 
-export function creerApp({ hermes, statique, journal = console.log, keepaliveMs = 8_000 }: OptionsApp) {
+const HOTES_LOCAUX = new Set(["localhost", "127.0.0.1", "[::1]"]);
+
+/** L'en-tête Host désigne-t-il cet ordinateur ? Le port est libre : Vite relaie depuis le 5173. */
+function hoteLocal(c: Context): boolean {
+  const hote = c.req.header("host") ?? new URL(c.req.url).host;
+  return URL.canParse(`http://${hote}`) && HOTES_LOCAUX.has(new URL(`http://${hote}`).hostname);
+}
+
+export function creerApp({
+  hermes,
+  statique,
+  derriereTraefik = false,
+  journal = console.log,
+  keepaliveMs = 8_000,
+}: OptionsApp) {
   const app = new Hono();
 
   // Journal minimal : méthode, chemin, statut, durée. Le corps des messages n'est jamais écrit.
@@ -56,6 +75,15 @@ export function creerApp({ hermes, statique, journal = console.log, keepaliveMs 
       permissionsPolicy: { microphone: ["self"], camera: [], geolocation: [] },
     }),
   );
+
+  // Contre le « DNS rebinding » : un site piégé peut faire pointer son propre nom vers 127.0.0.1 et
+  // parler à ce serveur depuis ton navigateur. Son nom reste dans l'en-tête Host : on refuse.
+  if (!derriereTraefik) {
+    app.use(async (c, next) => {
+      if (!hoteLocal(c)) return c.json({ erreur: "Adresse refusée : ouvre l'interface avec http://localhost." }, 403);
+      await next();
+    });
+  }
 
   app.use("/api/*", bodyLimit({ maxSize: 32 * 1024, onError: (c) => c.json({ erreur: "Message trop long." }, 413) }));
 

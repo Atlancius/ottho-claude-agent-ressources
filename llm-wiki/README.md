@@ -8,4 +8,4 @@ Le skill `llm-wiki` de [Hermes Agent](https://github.com/NousResearch/hermes-age
 
 ## Origine et changement
 
-Texte repris du dépôt de Hermes Agent, mots inchangés. Seule la ponctuation a été retouchée : les tirets longs sont devenus des deux-points ou des virgules. La licence MIT d'origine est dans `LICENSE` ; elle s'applique à ce dossier, pas au reste du dépôt.
+Texte repris du dépôt de Hermes Agent, au tag `v1.0.8` : [original](https://github.com/NousResearch/hermes-agent/tree/v1.0.8/optional-skills/research/llm-wiki). **Le texte de `SKILL.md` a été modifié** : les tirets longs sont devenus des deux-points ou des virgules. Aucun mot n'a changé (comparaison mot à mot le 27/12/2026, `v1.1.1` compris). `references/typed-graph.md` est identique à l'original. La licence MIT d'origine est dans `LICENSE` ; elle s'applique à ce dossier, pas au reste du dépôt.

@@ -10,28 +10,28 @@
       "name": "kits-formation-agent",
       "source": "./kits-formation-agent",
       "description": "Installe dans ton dossier de travail le kit d'une leçon de la formation Claude Agent : coffre Obsidian du jour 3, kits des jours 4, 5 et 6, cas d'usage Hermes, orchestration.",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "category": "formation"
     },
     {
       "name": "kit-nod",
       "source": "./kit-nod",
-      "description": "Installe le kit du module Nod : Nod v0.11.1 derrière Traefik sur ton VPS, vérification, sauvegarde datée, premiers réglages et livrable.",
-      "version": "1.0.2",
+      "description": "Installe le kit du module Nod : Nod v0.11.4 derrière Traefik sur ton VPS, vérification, sauvegarde datée, premiers réglages et livrable.",
+      "version": "1.1.0",
       "category": "formation"
     },
     {
       "name": "starter-interface-custom",
       "source": "./starter-interface-custom",
-      "description": "Crée ton interface web pour piloter ton agent Hermes à partir du starter « Le comptoir » (Bun, Hono, React), testé contre Hermes v1.0.8.",
-      "version": "1.0.2",
+      "description": "Crée ton interface web pour piloter ton agent Hermes à partir du starter « Le comptoir » (Bun, Hono, React).",
+      "version": "1.1.0",
       "category": "formation"
     },
     {
       "name": "llm-wiki",
       "source": "./llm-wiki",
-      "description": "Skill llm-wiki de Hermes Agent (Nous Research, licence MIT), version 2.2.0 : ton agent construit et interroge une base de connaissance en fichiers markdown reliés entre eux, en citant ses sources. Redistribué par Ottho Academy pour Claude Code et Codex.",
-      "version": "1.0.0",
+      "description": "Skill llm-wiki de Hermes Agent (Nous Research, licence MIT), version 2.2.0 : ton agent construit et interroge une base de connaissance en fichiers markdown reliés entre eux, en citant ses sources. Redistribué par Ottho Academy pour Claude Code et Codex : ponctuation retouchée, mots inchangés.",
+      "version": "1.0.1",
       "category": "formation"
     }
   ]

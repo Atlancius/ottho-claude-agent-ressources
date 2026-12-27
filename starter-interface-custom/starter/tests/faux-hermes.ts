@@ -103,7 +103,7 @@ export function demarrerFauxHermes({ cle, port = 0, modeCanonique = false, pasMs
     }
     if (texte.includes("long")) {
       for (let i = 0; i < 400 && !run.stop; i++) {
-        pousser(run, { event: "message.delta", delta: `Ligne ${i + 1} de l'inventaire du fournil. ` });
+        pousser(run, { event: "message.delta", delta: `Ligne ${i + 1} de l'inventaire de la réserve. ` });
         await attendre(Math.max(pasMs, 20));
       }
       if (run.stop) return terminer(run, "cancelled", { completed: false, interrupted: true });
@@ -143,11 +143,11 @@ export function demarrerFauxHermes({ cle, port = 0, modeCanonique = false, pasMs
       return fini(run, usage(2210, 64, 1408));
     }
     if (texte.includes("commande")) {
-      // Scénario de démonstration de la Boulangerie Durand : trois outils, puis la réponse.
+      // Scénario de démonstration (une boutique fictive) : trois outils, puis la réponse.
       const etapes: [string, string, string, number, number][] = [
         ["call_c1", "read_file", "commandes/noel-2026.csv", 0.62, 6],
         ["call_c2", "terminal", "python3 compter_buches.py --jour 2026-12-24", 1.38, 12],
-        ["call_c3", "write_file", "fournil/plan-cuisson-24-decembre.md", 0.21, 3],
+        ["call_c3", "write_file", "atelier/plan-cuisson-24-decembre.md", 0.21, 3],
       ];
       for (const [id, tool, preview, duree, pas] of etapes) {
         if (!(await outil(run, id, tool, preview, duree, pas))) {
@@ -157,7 +157,7 @@ export function demarrerFauxHermes({ cle, port = 0, modeCanonique = false, pasMs
       const ok = await ecrireTexte(
         run,
         "Pour le 24 décembre, il faut 38 bûches (dont 12 chocolat-poire), 214 baguettes tradition " +
-          "et 9 plateaux de petits fours. Le plan de cuisson est dans fournil/plan-cuisson-24-decembre.md : " +
+          "et 9 plateaux de petits fours. Le plan de cuisson est dans atelier/plan-cuisson-24-decembre.md : " +
           "premier enfournement à 4 h 10.",
       );
       if (!ok) return terminer(run, "cancelled", { completed: false, interrupted: true });
@@ -185,7 +185,7 @@ export function demarrerFauxHermes({ cle, port = 0, modeCanonique = false, pasMs
       await attendre(pasMs * 2);
       pousser(run, { event: "tool.completed", tool: "terminal", duration: 0.05, error: false, tool_call_id: "call_1", preview: "lun. 21 déc. 2026 08:00" });
     }
-    const ok = await ecrireTexte(run, "Bonjour, ici le faux Hermes de la Boulangerie Durand. ");
+    const ok = await ecrireTexte(run, "Bonjour, ici le faux Hermes du starter. ");
     if (!ok) return terminer(run, "cancelled", { completed: false, interrupted: true });
     return fini(run, usage(1240, 52, 896));
   }

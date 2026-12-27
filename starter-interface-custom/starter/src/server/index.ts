@@ -16,6 +16,7 @@ try {
 const production = process.env.NODE_ENV === "production";
 const app = creerApp({
   hermes: new ClientHermes(config.hermesUrl, config.hermesCle),
+  derriereTraefik: config.adresseEcoute === "0.0.0.0",
   statique: production
     ? {
         fichiers: serveStatic({ root: "./dist/client" }),
@@ -25,6 +26,8 @@ const app = creerApp({
 });
 
 const serveur = Bun.serve({
+  // Sans cette ligne, Bun écoute sur toutes les cartes réseau : tout le Wi-Fi piloterait l'agent.
+  hostname: config.adresseEcoute,
   port: config.port,
   // Un flux SSE reste ouvert longtemps : le serveur envoie un « keepalive » toutes les 8 s,
   // sous ce délai d'inactivité (10 s par défaut dans Bun).
@@ -32,7 +35,7 @@ const serveur = Bun.serve({
   fetch: app.fetch,
 });
 
-console.log(`Interface prête sur le port ${serveur.port} (Hermes : ${new URL(config.hermesUrl).host})`);
+console.log(`Interface prête sur ${config.adresseEcoute}:${serveur.port} (Hermes : ${new URL(config.hermesUrl).host})`);
 
 const arreter = arretPropre(serveur);
 for (const signal of ["SIGTERM", "SIGINT"] as const) process.on(signal, () => void arreter(signal));

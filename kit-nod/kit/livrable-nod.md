@@ -26,16 +26,16 @@ ss -tln | grep 4310 (sur le VPS)         → ______ (attendu : 127.0.0.1:4310 se
 ## Critère 4 : Telegram relié, une demande d'accord tranchée au bouton
 
 - Capture recadrée de la question à deux boutons, sans numéro ni nom de compte.
-- Ligne correspondante dans **Settings → Usage** (copie le texte).
+- Ligne correspondante dans **Settings → Usage → Spending history** (copie le texte).
 
 ## Critère 5 : mémoire lue et corrigée
 
-- Export Markdown de **Settings → Memory** (extrait, sans donnée personnelle sensible).
+- Export Markdown de **Settings → Memory**, bouton **Download** à côté de **Export memory** (extrait, sans donnée personnelle sensible).
 - Une note corrigée (avant, après) et une note confirmée.
 
 ## Critère 6 : plafond et règles posés
 
-- Phrase du haut de **Settings → Usage** avec le plafond, ou la mention « forfait ChatGPT ».
+- Rubriques **This month** et **Limits** de **Settings → Usage**, avec le plafond, ou la mention « forfait ChatGPT ».
 - Réponse de Nod à « Montre mes règles. »
 
 ## Critère 7 : sauvegarde complète copiée hors du VPS (obligatoire)

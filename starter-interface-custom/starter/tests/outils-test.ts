@@ -4,7 +4,7 @@ import { ClientHermes } from "../src/server/hermes";
 import { lireFluxSse } from "../src/shared/sse";
 import { demarrerFauxHermes, type OptionsFaux } from "./faux-hermes";
 
-export const CLE_TEST = "cle-de-test-0123456789abcdef0123456789abcdef-boulangerie";
+export const CLE_TEST = "cle-de-test-0123456789abcdef0123456789abcdef-demo";
 
 export function monterPile({ cleClient, ...options }: Partial<OptionsFaux> & { cleClient?: string } = {}) {
   const faux = demarrerFauxHermes({ cle: CLE_TEST, pasMs: 5, ...options });
